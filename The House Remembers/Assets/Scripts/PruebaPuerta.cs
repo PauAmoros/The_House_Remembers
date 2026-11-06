@@ -1,0 +1,68 @@
+using UnityEngine;
+using UnityEngine.InputSystem; // Requerido para el New Input System
+
+public class PruebaPuerta : MonoBehaviour
+{
+    [Header("Configuración de Rotación")]
+    [Tooltip("Ángulo de apertura (ej. 90 grados hacia dentro, -90 hacia fuera)")]
+    public float anguloApertura = 90f;
+
+    [Tooltip("Velocidad de movimiento de la puerta")]
+    public float velocidadApertura = 3f;
+
+    [Header("Prueba manual en Editor")]
+    [Tooltip("Distancia máxima a la que el jugador puede interactuar")]
+    public float distanciaInteraccion = 3f;
+
+    private bool estaAbierta = false;
+    private Quaternion rotacionCerrada;
+    private Quaternion rotacionAbierta;
+
+    void Start()
+    {
+        // Guarda la rotación inicial como posición cerrada
+        rotacionCerrada = transform.localRotation;
+
+        // Calcula la rotación objetivo en el eje Y
+        rotacionAbierta = rotacionCerrada * Quaternion.Euler(0, anguloApertura, 0);
+    }
+
+    void Update()
+    {
+        // 1. Detección de la tecla E usando la nueva API
+        DetectarInteraccionJugador();
+
+        // 2. Transición suave de rotación
+        Quaternion objetivo = estaAbierta ? rotacionAbierta : rotacionCerrada;
+        transform.localRotation = Quaternion.Slerp(transform.localRotation, objetivo, Time.deltaTime * velocidadApertura);
+    }
+
+    private void DetectarInteraccionJugador()
+    {
+        // Uso de Keyboard.current del New Input System
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        {
+            Camera camaraPrincipal = Camera.main;
+            if (camaraPrincipal != null)
+            {
+                // Lanza un Raycast desde el centro de la pantalla (0.5, 0.5)
+                Ray ray = camaraPrincipal.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+                RaycastHit hit;
+
+                if (Physics.Raycast(ray, out hit, distanciaInteraccion))
+                {
+                    // Comprueba si el impacto es la puerta o uno de sus objetos hijo
+                    if (hit.transform == transform || hit.transform.IsChildOf(transform))
+                    {
+                        AlternarEstadoPuerta();
+                    }
+                }
+            }
+        }
+    }
+
+    public void AlternarEstadoPuerta()
+    {
+        estaAbierta = !estaAbierta;
+    }
+}
