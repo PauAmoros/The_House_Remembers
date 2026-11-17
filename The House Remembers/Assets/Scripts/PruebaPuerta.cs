@@ -14,6 +14,14 @@ public class PruebaPuerta : MonoBehaviour
     [Tooltip("Distancia máxima a la que el jugador puede interactuar")]
     public float distanciaInteraccion = 3f;
 
+    [Header("Sonidos")]
+    public AudioSource fuenteAudio;
+    public AudioClip sonidoAbrir;
+    public AudioClip sonidoCerrar;
+
+    [Range(0f, 1f)]
+    public float volumenSonido = 0.8f;
+
     private bool estaAbierta = false;
     private Quaternion rotacionCerrada;
     private Quaternion rotacionAbierta;
@@ -64,5 +72,14 @@ public class PruebaPuerta : MonoBehaviour
     public void AlternarEstadoPuerta()
     {
         estaAbierta = !estaAbierta;
+
+        AudioClip sonido = estaAbierta ? sonidoAbrir : sonidoCerrar;
+
+        if (fuenteAudio != null && sonido != null)
+        {
+            // Evita acumular sonidos si se pulsa E varias veces.
+            fuenteAudio.Stop();
+            fuenteAudio.PlayOneShot(sonido, volumenSonido);
+        }
     }
 }
