@@ -25,6 +25,10 @@ public class PruebaPuerta : MonoBehaviour
     private bool estaAbierta = false;
     private Quaternion rotacionCerrada;
     private Quaternion rotacionAbierta;
+    private bool inicializado = false;
+
+    /// <summary>Indica si la puerta está abierta (o abriéndose).</summary>
+    public bool EstaAbierta => estaAbierta;
 
     void Start()
     {
@@ -33,6 +37,7 @@ public class PruebaPuerta : MonoBehaviour
 
         // Calcula la rotación objetivo en el eje Y
         rotacionAbierta = rotacionCerrada * Quaternion.Euler(0, anguloApertura, 0);
+        inicializado = true;
     }
 
     void Update()
@@ -81,5 +86,14 @@ public class PruebaPuerta : MonoBehaviour
             fuenteAudio.Stop();
             fuenteAudio.PlayOneShot(sonido, volumenSonido);
         }
+    }
+
+    /// <summary>
+    /// Cierra la puerta sin animación (lo usa el GestorBucle al reiniciar el bucle).
+    /// </summary>
+    public void CerrarAlInstante()
+    {
+        estaAbierta = false;
+        if (inicializado) transform.localRotation = rotacionCerrada;
     }
 }

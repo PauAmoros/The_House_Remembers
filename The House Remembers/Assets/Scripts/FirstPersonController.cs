@@ -25,6 +25,12 @@ public class FirstPersonController : MonoBehaviour
     private float verticalRotation = 0.0f;
     private Vector3 velocity;
 
+    /// <summary>
+    /// Si es true, el jugador no puede moverse ni girar la cámara.
+    /// Lo usa el GestorBucle mientras la pantalla está en negro.
+    /// </summary>
+    public bool ControlBloqueado { get; set; }
+
     void Start()
     {
         // 1. Obtener componentes
@@ -43,6 +49,8 @@ public class FirstPersonController : MonoBehaviour
 
     void Update()
     {
+        if (ControlBloqueado) return;
+
         HandleMouseLook();
         HandleMovement();
     }
@@ -103,5 +111,24 @@ public class FirstPersonController : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         characterController.Move(velocity * Time.deltaTime);
+    }
+
+    /// <summary>
+    /// Mueve al jugador al instante a otra posición y orientación (lo usa el GestorBucle al reiniciar el bucle).
+    /// El CharacterController se desactiva un momento porque, si no, Unity devuelve al jugador a donde estaba.
+    /// </summary>
+    public void Teletransportar(Vector3 posicion, Quaternion rotacion)
+    {
+        if (characterController == null) characterController = GetComponent<CharacterController>();
+        if (playerCamera == null) playerCamera = GetComponentInChildren<Camera>();
+
+        characterController.enabled = false;
+        transform.SetPositionAndRotation(posicion, rotacion);
+        characterController.enabled = true;
+
+        // La cámara vuelve a mirar recta y se pierde la velocidad de caída acumulada
+        verticalRotation = 0f;
+        velocity = Vector3.zero;
+        if (playerCamera != null) playerCamera.transform.localRotation = Quaternion.identity;
     }
 }
