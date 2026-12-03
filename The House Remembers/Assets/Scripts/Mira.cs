@@ -41,6 +41,11 @@ public class Mira : MonoBehaviour
                 textoInteraccion = "[E] Puerta";
                 return;
             }
+            if (hit.transform.GetComponentInParent<Cajon>() != null)
+            {
+                textoInteraccion = "[E] abrir cajón";
+                return;
+            }
         }
     }
 
