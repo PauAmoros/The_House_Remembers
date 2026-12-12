@@ -16,8 +16,19 @@ public class Linterna : MonoBehaviour
     public float intensidad = 8f;
     public float alcance = 15f;
     [Range(10f, 120f)] public float anguloCono = 50f;
+    [Tooltip("Qué tan marcado es el borde del haz. Bajo = borde difuso, alto = círculo de luz bien definido")]
+    [Range(0.1f, 0.95f)] public float bordeDefinido = 0.4f;
     public Color color = new Color(1f, 0.93f, 0.8f);
     public bool empiezaPrendida = false;
+
+    [Header("Disponibilidad según la fase (GestorBucle)")]
+    [Tooltip("Desde qué fase se puede usar la linterna. 0 = desde el inicio.\n" +
+             "0 Prólogo, 1 Radio, 2 Fotografía, 3 Peluche, 4 Epílogo")]
+    [Range(0, 4)] public int faseDisponible = 0;
+    [Tooltip("Muestra un aviso en pantalla la primera vez que la linterna se puede usar")]
+    public bool mostrarAviso = true;
+    public string textoAviso = "[F] Linterna";
+    public float duracionAviso = 4f;
 
     [Header("Movimiento (sensación de llevarla en la mano)")]
     [Tooltip("Posición respecto a la cámara (derecha, arriba, adelante)")]
@@ -37,6 +48,14 @@ public class Linterna : MonoBehaviour
     private Transform cam;
     private bool prendida;
     private Coroutine rutinaParpadeo;
+    private bool suscrito;
+    private bool avisoMostrado;
+    private float finAviso;
+    private GUIStyle estiloAviso;
+
+    /// <summary>True si en la fase actual se puede usar la linterna.</summary>
+    public bool Disponible =>
+        GestorBucle.Instancia == null || GestorBucle.Instancia.FaseActual >= faseDisponible;
 
     void Start()
     {
@@ -60,22 +79,82 @@ public class Linterna : MonoBehaviour
 
         // La luz no es hija de la cámara para poder seguirla con retraso
         luz.transform.SetParent(null);
-        luz.range = alcance;
-        luz.spotAngle = anguloCono;
-        luz.innerSpotAngle = anguloCono * 0.4f;
-        luz.color = color;
-        luz.intensity = intensidad;
+        AplicarConfiguracion();
         luz.transform.SetPositionAndRotation(cam.TransformPoint(offset), cam.rotation);
 
-        prendida = empiezaPrendida;
+        prendida = empiezaPrendida && Disponible;
         luz.enabled = prendida;
         if (prendida && parpadea) rutinaParpadeo = StartCoroutine(Parpadeo());
+
+        // Conexión con el sistema de fases (si existe en la escena)
+        if (GestorBucle.Instancia != null)
+        {
+            GestorBucle.Instancia.AlEmpezarFase += AlEmpezarFase;
+            suscrito = true;
+        }
+        RevisarAviso();
+    }
+
+    /// <summary>Copia los valores del Inspector a la luz.</summary>
+    private void AplicarConfiguracion()
+    {
+        if (luz == null) return;
+        luz.range = alcance;
+        luz.spotAngle = anguloCono;
+        luz.innerSpotAngle = anguloCono * bordeDefinido;
+        luz.color = color;
+        luz.intensity = intensidad;
+    }
+
+    // Permite ajustar la linterna en el Inspector mientras se juega y ver el cambio al instante
+    void OnValidate()
+    {
+        if (Application.isPlaying) AplicarConfiguracion();
     }
 
     void Update()
     {
+        if (!Disponible) return;
         if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             Alternar();
+    }
+
+    /// <summary>En cada vuelta: si en esta fase no está disponible se apaga; si recién se desbloquea, se avisa.</summary>
+    private void AlEmpezarFase(int fase)
+    {
+        if (!Disponible && prendida) Alternar();
+        RevisarAviso();
+    }
+
+    private void RevisarAviso()
+    {
+        if (!mostrarAviso || avisoMostrado || !Disponible) return;
+        avisoMostrado = true;
+        finAviso = Time.time + duracionAviso;
+    }
+
+    void OnGUI()
+    {
+        if (Time.time > finAviso) return;
+
+        if (estiloAviso == null)
+        {
+            estiloAviso = new GUIStyle(GUI.skin.label)
+            {
+                alignment = TextAnchor.MiddleCenter,
+                fontSize = 18,
+                fontStyle = FontStyle.Bold
+            };
+        }
+
+        // Se desvanece en el último segundo
+        float alpha = Mathf.Clamp01(finAviso - Time.time);
+        Rect r = new Rect(Screen.width / 2f - 150f, Screen.height * 0.78f, 300f, 30f);
+
+        estiloAviso.normal.textColor = new Color(0f, 0f, 0f, 0.7f * alpha);
+        GUI.Label(new Rect(r.x + 1f, r.y + 1f, r.width, r.height), textoAviso, estiloAviso);
+        estiloAviso.normal.textColor = new Color(0.85f, 0.83f, 0.8f, alpha);
+        GUI.Label(r, textoAviso, estiloAviso);
     }
 
     void LateUpdate()
@@ -121,6 +200,9 @@ public class Linterna : MonoBehaviour
 
     void OnDestroy()
     {
+        if (suscrito && GestorBucle.Instancia != null)
+            GestorBucle.Instancia.AlEmpezarFase -= AlEmpezarFase;
+
         if (luz != null) Destroy(luz.gameObject);
     }
 }
