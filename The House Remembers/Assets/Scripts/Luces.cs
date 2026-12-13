@@ -280,11 +280,13 @@ public class Luces : MonoBehaviour
             case EstadoLuz.EncendidaEstable:
                 // Epílogo: prende y apaga al instante, sin parpadeos
                 prendida = palancaArriba;
+                if (prendida) SonidoTecho();
                 AplicarEstado(prendida, 1f);
                 return;
 
             default:
                 prendida = palancaArriba;
+                if (prendida) SonidoTecho();
                 if (prendida) rutina = StartCoroutine(SecuenciaEncendido());
                 else AplicarEstado(false, 0f);
                 return;
@@ -429,6 +431,19 @@ public class Luces : MonoBehaviour
         materialesEmision.Add(m);
         coloresEmision.Add(usarColorDelMaterial && !sinColor ? c : colorEmision);
         m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; // que el brillo responda al instante
+    }
+
+    /// <summary>Sonido de la lámpara del techo al encender (Resources/THR/Techo), en la posición del primer foco.</summary>
+    private void SonidoTecho()
+    {
+        var sonido = Resources.Load<AudioClip>("THR/Techo");
+        if (sonido == null) return;
+        foreach (var foco in luces)
+        {
+            if (!foco) continue;
+            AudioSource.PlayClipAtPoint(sonido, foco.transform.position, 0.85f);
+            break;
+        }
     }
 
     private void SonidoParpadeo()
