@@ -129,6 +129,16 @@ public class Luces : MonoBehaviour
     public void AlternarLuces()
     {
         prendida = !prendida;
+        if (prendida)
+        {
+            var sonido = Resources.Load<AudioClip>("THR/Techo");
+            foreach (var foco in luces)
+            {
+                if (!foco || !sonido) continue;
+                AudioSource.PlayClipAtPoint(sonido, foco.transform.position, 0.85f);
+                break;
+            }
+        }
         Debug.Log($"[Luces] {name}: luces {(prendida ? "PRENDIDAS" : "APAGADAS")} ({luces.Length} luces asignadas)");
 
         if (audioSource != null && sonidoSwitch != null)

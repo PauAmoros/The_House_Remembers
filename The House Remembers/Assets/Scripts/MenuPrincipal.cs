@@ -14,6 +14,14 @@ public class MenuPrincipal : MonoBehaviour
     public float segundosSplash = 3f;
 
     private float finSplash;
+    public static bool volviendo;
+    private InterfazCasa interfaz;
+    private void Cambiar(System.Action accion, bool sonido = true)
+    {
+        if (!interfaz) interfaz = FindFirstObjectByType<InterfazCasa>();
+        if (interfaz) interfaz.Cambiar(accion, sonido);
+        else accion();
+    }
 
     private void Start()
     {
@@ -21,7 +29,8 @@ public class MenuPrincipal : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        MostrarPanel(panelSplash);
+        MostrarPanel(volviendo ? panelMenu : panelSplash);
+        volviendo = false;
         finSplash = Time.unscaledTime + segundosSplash;
     }
 
@@ -34,25 +43,30 @@ public class MenuPrincipal : MonoBehaviour
             && Keyboard.current.anyKey.wasPressedThisFrame;
 
         if (teclaPulsada || Time.unscaledTime >= finSplash)
-            MostrarMenu();
+            Cambiar(() => MostrarPanel(panelMenu), false);
     }
 
     public void Jugar()
     {
-        SceneManager.LoadScene("escenario");
+        Cambiar(() => SceneManager.LoadScene("escenario"));
     }
 
     public void MostrarCreditos()
     {
-        MostrarPanel(panelCreditos);
+        Cambiar(() => MostrarPanel(panelCreditos));
     }
 
     public void MostrarMenu()
     {
-        MostrarPanel(panelMenu);
+        Cambiar(() => MostrarPanel(panelMenu));
     }
 
     public void Salir()
+    {
+        Cambiar(Cerrar);
+    }
+
+    private void Cerrar()
     {
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
