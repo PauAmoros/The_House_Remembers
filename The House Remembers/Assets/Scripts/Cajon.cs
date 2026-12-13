@@ -21,6 +21,9 @@ public class Cajon : MonoBehaviour
     public float volumen = 0.8f;
 
     private bool estaAbierto = false;
+
+    /// <summary>Indica si el cajón está abierto (o abriéndose).</summary>
+    public bool EstaAbierto => estaAbierto;
     private Vector3 posicionCerrada;
     private Vector3 posicionAbierta;
 
