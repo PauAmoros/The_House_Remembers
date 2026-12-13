@@ -85,7 +85,11 @@ public class GestorBucle : MonoBehaviour
     public event Action<int> AlResolverRecuerdo;
 
     /// <summary>True si hay una fase guardada (para el botón "Continuar" del menú principal).</summary>
-    public static bool HayCheckpoint => PlayerPrefs.HasKey(ClaveCheckpoint);
+    public static bool HayCheckpoint => PlayerPrefs.GetInt(ClaveCheckpoint, -1) >= 2
+        && PlayerPrefs.GetInt(ClaveCheckpoint, -1) <= FaseEpilogo;
+
+    // Se consume en Awake. Al abrir el escenario directamente se respeta el Inspector.
+    public static bool? ContinuarDesdeMenu { get; set; }
 
     Vector3 posicionAparicion;
     Quaternion rotacionAparicion;
@@ -105,7 +109,10 @@ public class GestorBucle : MonoBehaviour
 
         pantalla = PantallaBucle.Crear(fuente);
 
-        int fase = cargarCheckpointAlEmpezar ? PlayerPrefs.GetInt(ClaveCheckpoint, faseInicial) : faseInicial;
+        bool cargar = ContinuarDesdeMenu ?? cargarCheckpointAlEmpezar;
+        int inicio = ContinuarDesdeMenu.HasValue ? FasePrologo : faseInicial;
+        ContinuarDesdeMenu = null;
+        int fase = cargar && HayCheckpoint ? PlayerPrefs.GetInt(ClaveCheckpoint) : inicio;
         FaseActual = Mathf.Clamp(fase, FasePrologo, FaseEpilogo);
     }
 
