@@ -186,10 +186,14 @@ public class PuzlePeluche : MonoBehaviour
             {
                 EncontrarJuguete();
             }
-            else if (siguiente.golpes != null && Time.timeScale > 0f && Time.time >= proximoGolpe)
+            else if (Time.timeScale > 0f && !VisorObservable.Abierto &&
+                     !GestorBucle.Instancia.EnTransicion && Time.time >= proximoGolpe)
             {
                 // Golpes desde el siguiente juguete, para que el jugador los siga
-                AudioSource.PlayClipAtPoint(siguiente.golpes, siguiente.objeto.transform.position);
+                if (AudioRecuerdos.Actual)
+                    AudioRecuerdos.Actual.Golpear(JuguetesEncontrados, siguiente.objeto, siguiente.golpes);
+                else if (siguiente.golpes)
+                    AudioSource.PlayClipAtPoint(siguiente.golpes, siguiente.objeto.transform.position);
                 proximoGolpe = Time.time + segundosEntreGolpes;
             }
             return;
@@ -205,7 +209,7 @@ public class PuzlePeluche : MonoBehaviour
 
         JuguetesEncontrados++;
         alEncontrarJuguete?.Invoke();
-        proximoGolpe = Time.time + 2f;
+        proximoGolpe = Time.time + 3.65f; // Deja terminar la risa antes de la siguiente pista.
 
         if (!JuguetesCompletos)
         {
@@ -251,8 +255,13 @@ public class PuzlePeluche : MonoBehaviour
         girando = false;
         Resuelto = true;
 
-        UtilBucle.Reproducir(suspiro);
-        UtilBucle.Subtitulo(mensaje, duracionMensaje);
+        if (AudioRecuerdos.Actual)
+        {
+            AudioRecuerdos.Actual.Narrar(3);
+            AudioRecuerdos.Actual.Breve("Suspiro", .115f);
+        }
+        else UtilBucle.Reproducir(suspiro);
+        UtilBucle.Subtitulo(string.IsNullOrWhiteSpace(mensaje) ? AudioRecuerdos.FraseLucia : mensaje, duracionMensaje);
         GestorBucle.Instancia.MarcarRecuerdoResuelto();
         alResolver?.Invoke();
     }

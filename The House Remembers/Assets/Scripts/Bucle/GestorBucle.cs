@@ -67,6 +67,7 @@ public class GestorBucle : MonoBehaviour
 
     /// <summary>Fase actual (0 a 4).</summary>
     public int FaseActual { get; private set; }
+    public bool PruebaDeAudio { get; private set; }
 
     /// <summary>True si ya se ha resuelto el recuerdo de la fase actual.</summary>
     public bool RecuerdoResuelto { get; private set; }
@@ -112,6 +113,17 @@ public class GestorBucle : MonoBehaviour
         int inicio = ContinuarDesdeMenu.HasValue ? FasePrologo : faseInicial;
         ContinuarDesdeMenu = null;
         int fase = cargar && HayCheckpoint ? PlayerPrefs.GetInt(ClaveCheckpoint) : inicio;
+#if UNITY_EDITOR
+        const string clavePrueba = "THR.PruebaAudio.Fase";
+        int prueba = UnityEditor.SessionState.GetInt(clavePrueba, -1);
+        UnityEditor.SessionState.EraseInt(clavePrueba);
+        if (prueba >= 1 && prueba <= FaseEpilogo)
+        {
+            PruebaDeAudio = true;
+            fase = prueba;
+            Debug.Log("[THR] Prueba de audio en fase " + fase + ". Checkpoint protegido en esta escena.");
+        }
+#endif
         FaseActual = Mathf.Clamp(fase, FasePrologo, FaseEpilogo);
     }
 
@@ -159,7 +171,7 @@ public class GestorBucle : MonoBehaviour
     /// </summary>
     public void CruzarPuertaFinal()
     {
-        if (!enabled || EnTransicion) return;
+        if (!enabled || EnTransicion || AudioRecuerdos.Terminando) return;
 
         bool avanza = FaseActual == FasePrologo || (RecuerdoResuelto && FaseActual < FaseEpilogo);
         bool avisarFallo = !avanza && FaseActual > FasePrologo && FaseActual < FaseEpilogo;
@@ -233,7 +245,7 @@ public class GestorBucle : MonoBehaviour
         if (avanza)
         {
             FaseActual++;
-            if (FaseActual >= 2)
+            if (FaseActual >= 2 && !PruebaDeAudio)
             {
                 PlayerPrefs.SetInt(ClaveCheckpoint, FaseActual);
                 PlayerPrefs.Save();
@@ -287,7 +299,7 @@ public class GestorBucle : MonoBehaviour
     {
         if (pantalla == null) return;
 
-        if (!modoPruebas)
+        if (!modoPruebas || !Debug.isDebugBuild)
         {
             pantalla.TextoPruebas(null);
             return;

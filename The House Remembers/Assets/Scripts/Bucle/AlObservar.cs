@@ -70,26 +70,8 @@ public class AlObservar : MonoBehaviour
         visorAbiertoAntes = visorAbierto;
     }
 
-    /// <summary>
-    /// El visor no dice qué objeto ha abierto, así que se repite el rayo de la mira:
-    /// el primer Observable que atraviesa es el que se ha abierto.
-    /// </summary>
-    bool EsElQueSeHaAbierto()
-    {
-        Camera camara = Camera.main;
-        if (camara == null || observable == null) return false;
-
-        Ray rayo = camara.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
-        RaycastHit[] impactos = Physics.RaycastAll(rayo, 6f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-        Array.Sort(impactos, (a, b) => a.distance.CompareTo(b.distance));
-
-        foreach (RaycastHit impacto in impactos)
-        {
-            Observable tocado = impacto.transform.GetComponentInParent<Observable>();
-            if (tocado != null) return tocado == observable;
-        }
-        return false;
-    }
+    // La referencia exacta evita confundir una foto con otra detrás del mismo cajón.
+    bool EsElQueSeHaAbierto() => observable && VisorObservable.Actual == observable;
 
     /// <summary>Ángulo que lleva girado el objeto en la inspección 3D del visor (0 si no es 3D).</summary>
     static float GiroActual()

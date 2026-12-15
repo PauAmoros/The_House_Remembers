@@ -68,10 +68,17 @@ public class PantallaFinal : MonoBehaviour
         // 2. Frase final sobre el blanco
         if (!string.IsNullOrEmpty(datos.frase))
         {
+            if (AudioRecuerdos.Actual) AudioRecuerdos.Actual.Narrar(4);
             Color c = texto.color;
             yield return Fundir(a => texto.color = new Color(c.r, c.g, c.b, a), 0f, 1f, 1f);
             yield return new WaitForSecondsRealtime(datos.duracionFrase);
             yield return Fundir(a => texto.color = new Color(c.r, c.g, c.b, a), 1f, 0f, 1f);
+        }
+
+        if (AudioRecuerdos.Actual)
+        {
+            float cola = AudioRecuerdos.Actual.ColaFinal();
+            if (cola > 0) yield return new WaitForSecondsRealtime(cola);
         }
 
         // 3. Partida terminada: se borra la fase guardada

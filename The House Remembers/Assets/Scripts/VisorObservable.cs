@@ -20,6 +20,7 @@ public class VisorObservable : MonoBehaviour
     public static bool CambioEsteFrame => instancia != null &&
         (instancia.frameApertura == Time.frameCount || instancia.frameCierre == Time.frameCount);
 
+    public static Observable Actual => instancia ? instancia.actual : null;
     private Observable actual;
     private Key teclaCerrar = Key.G;
     private int frameApertura = -1;
@@ -59,7 +60,7 @@ public class VisorObservable : MonoBehaviour
 
     public static void Abrir(Observable obs, Key tecla)
     {
-        if (obs == null) return;
+        if (obs == null || AudioRecuerdos.Terminando) return;
 
         if (instancia == null)
         {
@@ -68,6 +69,7 @@ public class VisorObservable : MonoBehaviour
         }
         instancia.teclaCerrar = tecla;
         instancia.AbrirInterno(obs);
+        if (AudioRecuerdos.Actual) AudioRecuerdos.Actual.AbrirVisor(obs);
     }
 
     public static void Cerrar()
@@ -298,7 +300,7 @@ public class VisorObservable : MonoBehaviour
         if (Time.frameCount == frameApertura) return;
 
         bool cerrar = Keyboard.current != null &&
-                      (Keyboard.current[teclaCerrar].wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame);
+                      (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current[teclaCerrar].wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame);
 
         if (cerrar)
         {
@@ -332,7 +334,7 @@ public class VisorObservable : MonoBehaviour
             if (!string.IsNullOrEmpty(actual.titulo))
                 GUI.Label(new Rect(0, margen, w, 40), actual.titulo, estiloTitulo);
             GUI.Label(new Rect(0, h - margen - 20f, w, 30f),
-                      $"Arrastra para girar · Rueda para acercar     [{teclaCerrar}] / [Esc] Cerrar", estiloAyuda);
+                      $"Arrastra para girar · Rueda para acercar     [E] / [Esc] Cerrar", estiloAyuda);
             return;
         }
 
@@ -419,7 +421,7 @@ public class VisorObservable : MonoBehaviour
         }
 
         // Ayuda para cerrar
-        string ayuda = $"[{teclaCerrar}] / [Esc] Cerrar";
+        string ayuda = $"[E] / [Esc] Cerrar";
         if (actual.sePuedeGirar && hayImagen) ayuda = "Arrastra con el ratón para girar     " + ayuda;
         GUI.Label(new Rect(0, h - margen - altoAyuda + 10f, w, altoAyuda), ayuda, estiloAyuda);
     }

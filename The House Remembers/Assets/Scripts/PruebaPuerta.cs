@@ -43,7 +43,8 @@ public class PruebaPuerta : MonoBehaviour
     void Update()
     {
         // 1. Detección de la tecla E usando la nueva API
-        DetectarInteraccionJugador();
+        if (!VisorObservable.Abierto && !VisorObservable.CambioEsteFrame && !AudioRecuerdos.Terminando)
+            DetectarInteraccionJugador();
 
         // 2. Transición suave de rotación
         Quaternion objetivo = estaAbierta ? rotacionAbierta : rotacionCerrada;

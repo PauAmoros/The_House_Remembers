@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 /// Si no se asignan iconos, se usa la cruz de siempre con el texto.
 /// Ponlo en el objeto Jugador (o en la cámara).
 /// </summary>
+[DefaultExecutionOrder(-50)]
 public class Mira : MonoBehaviour
 {
     private enum Tipo { Nada, Interactuable, Observable }
@@ -45,13 +46,62 @@ public class Mira : MonoBehaviour
     private GUIStyle estiloTexto;
     private Texture2D texturaPunto;
 
+    public bool contorno = true;
+    private Transform objetivo;
+    private MeshFilter[] mallas;
+    private Material borde;
+    private MaterialPropertyBlock propiedades;
+
+    void Resaltar(Transform raiz)
+    {
+        if (!contorno || !raiz || VisorObservable.Abierto) return;
+        if (!borde)
+        {
+            var shader = Resources.Load<Shader>("THR/ContornoTHR");
+            if (!shader || !shader.isSupported) { contorno = false; return; }
+            borde = new Material(shader);
+            propiedades = new MaterialPropertyBlock();
+        }
+        if (objetivo != raiz)
+        {
+            objetivo = raiz;
+            mallas = raiz.GetComponentsInChildren<MeshFilter>(true);
+        }
+        Camera cam = Camera.main;
+        if (!cam || mallas == null) return;
+        var parametros = new RenderParams(borde)
+        {
+            camera = cam, matProps = propiedades,
+            shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off,
+            receiveShadows = false
+        };
+        foreach (var filtro in mallas)
+        {
+            if (!filtro || !filtro.sharedMesh || !filtro.gameObject.activeInHierarchy) continue;
+            var r = filtro.GetComponent<MeshRenderer>();
+            if (!r || !r.enabled) continue;
+            var m = filtro.sharedMesh;
+            propiedades.SetVector("_Centro", m.bounds.center);
+            parametros.worldBounds = r.bounds;
+            for (int i = 0; i < m.subMeshCount; ++i)
+                Graphics.RenderMesh(parametros, m, i, filtro.transform.localToWorldMatrix);
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (borde) Destroy(borde);
+        if (texturaPunto) Destroy(texturaPunto);
+    }
+
     void Update()
     {
         tipo = Tipo.Nada;
         textoInteraccion = null;
 
         // Mientras se lee una nota o se ve una foto, la mira no hace nada
-        if (VisorObservable.Abierto || VisorObservable.CambioEsteFrame) return;
+        if (AudioRecuerdos.Terminando || VisorObservable.Abierto || VisorObservable.CambioEsteFrame ||
+            (GestorBucle.Instancia && GestorBucle.Instancia.EnTransicion)) return;
 
         Camera cam = Camera.main;
         if (cam == null) return;
@@ -61,7 +111,7 @@ public class Mira : MonoBehaviour
         // Ordena por distancia para quedarse con el objeto más cercano
         System.Array.Sort(hits, (a, b) => a.distance.CompareTo(b.distance));
 
-        if (mostrarDepuracion)
+        if (mostrarDepuracion && Debug.isDebugBuild)
         {
             var sb = new System.Text.StringBuilder("Rayo de la mira:\n");
             foreach (RaycastHit h in hits)
@@ -87,11 +137,13 @@ public class Mira : MonoBehaviour
 
             if (t.GetComponentInParent<Luces>() != null || t.GetComponentInParent<InterruptorLuz>() != null)
             {
+                Resaltar(t);
                 Marcar(Tipo.Interactuable, "[E] Luz");
                 return;
             }
             if (t.GetComponentInParent<PruebaPuerta>() != null)
             {
+                Resaltar(t.GetComponentInParent<PruebaPuerta>().transform);
                 Marcar(Tipo.Interactuable, "[E] Puerta");
                 return;
             }
@@ -108,6 +160,7 @@ public class Mira : MonoBehaviour
                     }
                 }
 
+                Resaltar(cajon.transform);
                 Marcar(Tipo.Interactuable, cajon.EstaAbierto ? "[E] Cerrar cajón" : "[E] Abrir cajón");
                 return;
             }
@@ -122,10 +175,10 @@ public class Mira : MonoBehaviour
         Observable obs = t.GetComponentInParent<Observable>();
         if (obs != null)
         {
-            Marcar(Tipo.Observable, $"[{teclaObservar}] {QuitarTecla(obs.texto)}");
-
-            // Al pulsar la tecla de observar se abre el visor de la nota / foto
-            if (Keyboard.current != null && Keyboard.current[teclaObservar].wasPressedThisFrame)
+            Resaltar(obs.transform);
+            Marcar(Tipo.Observable, $"[E] {QuitarTecla(obs.texto)}");
+            if (Keyboard.current != null &&
+                (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current[teclaObservar].wasPressedThisFrame))
                 VisorObservable.Abrir(obs, teclaObservar);
             return true;
         }
@@ -133,6 +186,7 @@ public class Mira : MonoBehaviour
         Interactuable inter = t.GetComponentInParent<Interactuable>();
         if (inter != null)
         {
+            Resaltar(inter.transform);
             Marcar(Tipo.Interactuable, inter.texto);
             return true;
         }
@@ -180,7 +234,7 @@ public class Mira : MonoBehaviour
 
     void OnGUI()
     {
-        if (VisorObservable.Abierto) return;
+        if (VisorObservable.Abierto || AudioRecuerdos.Terminando) return;
 
         if (estiloTexto == null)
         {
@@ -192,7 +246,7 @@ public class Mira : MonoBehaviour
             };
         }
 
-        if (mostrarDepuracion)
+        if (mostrarDepuracion && Debug.isDebugBuild)
             GUI.Label(new Rect(10, 10, 600, 300), textoDepuracion);
 
         bool resaltado = tipo != Tipo.Nada;
@@ -227,7 +281,7 @@ public class Mira : MonoBehaviour
 
         if (resaltado && !string.IsNullOrEmpty(textoInteraccion))
         {
-            Rect r = new Rect(cx - 100f, cy + alturaElemento + 6f, 200f, 30f);
+            Rect r = new Rect(cx - 190f, cy + alturaElemento + 6f, 380f, 30f);
 
             // Sombra suave para que se lea sobre paredes claras
             estiloTexto.normal.textColor = new Color(0f, 0f, 0f, 0.7f);

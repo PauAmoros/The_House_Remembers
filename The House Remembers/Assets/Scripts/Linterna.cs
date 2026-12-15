@@ -114,7 +114,7 @@ public class Linterna : MonoBehaviour
 
     void Update()
     {
-        if (!Disponible) return;
+        if (!Disponible || AudioRecuerdos.Terminando || VisorObservable.Abierto) return;
         if (Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             Alternar();
     }
@@ -172,6 +172,8 @@ public class Linterna : MonoBehaviour
 
         if (audioSource != null && sonidoClick != null)
             audioSource.PlayOneShot(sonidoClick);
+        else if (AudioRecuerdos.Actual)
+            AudioRecuerdos.Actual.Breve(prendida ? "Linterna" : "LinternaOff", .28f);
 
         if (rutinaParpadeo != null) StopCoroutine(rutinaParpadeo);
         luz.intensity = intensidad;

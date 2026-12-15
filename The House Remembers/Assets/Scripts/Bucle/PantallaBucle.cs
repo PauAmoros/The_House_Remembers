@@ -64,6 +64,13 @@ public class PantallaBucle : MonoBehaviour
     /// <summary>Funde la pantalla hasta la opacidad indicada (1 = negro total, 0 = se ve todo).</summary>
     public IEnumerator Fundir(float opacidad, float duracion)
     {
+        if (opacidad >= 1f)
+        {
+            if (rutinaMensaje != null) StopCoroutine(rutinaMensaje);
+            rutinaMensaje = null;
+            colaMensajes.Clear();
+            grupoMensaje.alpha = 0f;
+        }
         return Desvanecer(negro, opacidad, duracion);
     }
 
@@ -93,7 +100,7 @@ public class PantallaBucle : MonoBehaviour
     {
         textoMensaje.text = texto;
         yield return Desvanecer(grupoMensaje, 1f, 0.3f);
-        yield return new WaitForSecondsRealtime(segundos);
+        yield return new WaitForSeconds(segundos);
         yield return Desvanecer(grupoMensaje, 0f, 0.6f);
         rutinaMensaje = null;
 
@@ -104,10 +111,10 @@ public class PantallaBucle : MonoBehaviour
         }
     }
 
-    static IEnumerator Desvanecer(CanvasGroup grupo, float objetivo, float duracion)
+    IEnumerator Desvanecer(CanvasGroup grupo, float objetivo, float duracion)
     {
         float inicio = grupo.alpha;
-        for (float t = 0f; t < duracion; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < duracion; t += grupo == grupoMensaje ? Time.deltaTime : Time.unscaledDeltaTime)
         {
             grupo.alpha = Mathf.Lerp(inicio, objetivo, t / duracion);
             yield return null;

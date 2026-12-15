@@ -40,6 +40,7 @@ public class Cajon : MonoBehaviour
         transform.localPosition = Vector3.Lerp(transform.localPosition, objetivo, Time.deltaTime * velocidadApertura);
 
         // Detección de la tecla E
+        if (VisorObservable.Abierto || VisorObservable.CambioEsteFrame || AudioRecuerdos.Terminando) return;
         if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
             return;
 
@@ -67,5 +68,7 @@ public class Cajon : MonoBehaviour
             fuenteAudio.Stop();
             fuenteAudio.PlayOneShot(sonidoCajon, volumen);
         }
+        else if (AudioRecuerdos.Actual)
+            AudioRecuerdos.Actual.CajonEn(transform, estaAbierto, volumen);
     }
 }

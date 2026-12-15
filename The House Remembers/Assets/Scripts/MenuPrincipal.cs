@@ -31,7 +31,8 @@ public class MenuPrincipal : MonoBehaviour
 
         MostrarPanel(volviendo ? panelMenu : panelSplash);
         volviendo = false;
-        finSplash = Time.unscaledTime + segundosSplash;
+        // La escena antigua conserva 10 segundos serializados.
+        finSplash = Time.unscaledTime + (Mathf.Approximately(segundosSplash, 10f) ? 3f : segundosSplash);
     }
 
     private void Update()

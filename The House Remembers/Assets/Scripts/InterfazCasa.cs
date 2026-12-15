@@ -18,9 +18,6 @@ public class InterfazCasa : MonoBehaviour
     CursorLockMode bloqueo;
     bool cursorVisible;
     float escala;
-    AudioSource radio, golpes;
-    int faseAnterior;
-    float siguienteGolpe;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Registrar()
@@ -120,6 +117,9 @@ public class InterfazCasa : MonoBehaviour
                 Estilo(b, texto.text);
             }
             CrearPrincipal();
+            if (menu.panelCreditos)
+                Rotulo(Caja(menu.panelCreditos.transform,"Voces",.035f,.015f,.93f,.054f),
+                    "Voces sintéticas · Piper · davefx (CC0) y SHARVARD (CC BY 3.0)",22);
             foreach (var t in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include,FindObjectsSortMode.None))
             {
                 if (t.gameObject.scene != gameObject.scene) continue;
@@ -157,13 +157,7 @@ public class InterfazCasa : MonoBehaviour
             Opcion("Volver al menú",.16f,()=>{ Pausar(false); MenuPrincipal.volviendo = true; SceneManager.LoadScene("MenuPrincipal"); });
             pausa.SetActive(false);
             bucle = GestorBucle.Instancia;
-            if (bucle)
-            {
-                faseAnterior = bucle.FaseActual;
-                bucle.AlEmpezarFase += Fase;
-                bucle.AlResolverRecuerdo += Silenciar;
-                Fase(faseAnterior);
-            }
+            gameObject.AddComponent<AudioRecuerdos>();
         }
         AplicarAjustes();
         CrearVentanas(canvas.transform);
@@ -259,56 +253,11 @@ public class InterfazCasa : MonoBehaviour
             if (escape && menu.panelCreditos.activeSelf) menu.MostrarMenu();
             return;
         }
-        if (!bucle || bucle.EnTransicion || VisorObservable.Abierto || VisorObservable.CambioEsteFrame) return;
+        if (AudioRecuerdos.Terminando || !bucle || bucle.EnTransicion || VisorObservable.Abierto || VisorObservable.CambioEsteFrame) return;
         if (escape)
         {
             if (pausado) Cambiar(()=>Pausar(false),false);
             else if (Time.timeScale > 0) Pausar(true);
-        }
-        if (!pausado && golpes && golpes.isActiveAndEnabled && bucle.FaseActual == 3 &&
-            !bucle.RecuerdoResuelto && Time.time >= siguienteGolpe)
-        {
-            golpes.Play();
-            siguienteGolpe = Time.time + 12;
-        }
-    }
-
-    AudioSource Espacial(string objeto,string clip)
-    {
-        var destino = GameObject.Find(objeto);
-        if (!destino)
-        {
-            Debug.LogWarning("No se encuentra el objeto activo " + objeto);
-            return null;
-        }
-        var a = Fuente(destino,clip,.52f,clip=="Radio");
-        a.spatialBlend = 1;
-        a.rolloffMode = AudioRolloffMode.Linear;
-        a.maxDistance = 11;
-        a.dopplerLevel = 0;
-        return a;
-    }
-
-    void Silenciar(int fase)
-    {
-        if (radio) radio.Stop();
-        if (golpes) golpes.Stop();
-    }
-
-    void Fase(int fase)
-    {
-        Silenciar(fase);
-        if (fase > faseAnterior) click.PlayOneShot(Resources.Load<AudioClip>("THR/Bucle"));
-        faseAnterior = fase;
-        if (fase == 1)
-        {
-            if (!radio) radio = Espacial("Old Radio","Radio");
-            if (radio && radio.isActiveAndEnabled) radio.Play();
-        }
-        if (fase == 3)
-        {
-            if (!golpes) golpes = Espacial("teddy_bear","Peluche");
-            siguienteGolpe = Time.time + 2;
         }
     }
 
@@ -319,11 +268,6 @@ public class InterfazCasa : MonoBehaviour
         {
             Destroy(circulo.texture);
             Destroy(circulo);
-        }
-        if (bucle)
-        {
-            bucle.AlEmpezarFase -= Fase;
-            bucle.AlResolverRecuerdo -= Silenciar;
         }
         if (pausado)
         {

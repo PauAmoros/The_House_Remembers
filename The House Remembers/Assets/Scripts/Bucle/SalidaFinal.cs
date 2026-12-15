@@ -99,7 +99,8 @@ public class SalidaFinal : MonoBehaviour
         CrearFondoBlanco(fuera);
         Light luz = CrearLuz(fuera);
 
-        UtilBucle.Reproducir(sonidoFinal);
+        if (AudioRecuerdos.Actual) AudioRecuerdos.Actual.Salida(sonidoFinal);
+        else UtilBucle.Reproducir(sonidoFinal);
         alAbrirse?.Invoke();
 
         // La luz crece mientras la puerta se abre
@@ -119,7 +120,7 @@ public class SalidaFinal : MonoBehaviour
             fuente = fuente,
             escenaMenu = escenaMenu,
             mostrarCreditos = mostrarCreditos,
-            borrarCheckpoint = borrarCheckpoint
+            borrarCheckpoint = borrarCheckpoint && !GestorBucle.Instancia.PruebaDeAudio
         });
     }
 

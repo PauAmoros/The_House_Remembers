@@ -210,7 +210,8 @@ public class PuzleFotografia : MonoBehaviour
 
         // Se ha dado la vuelta a la foto: se lee el reverso
         MensajeRevelado = true;
-        UtilBucle.Reproducir(vozMadre);
+        if (AudioRecuerdos.Actual) AudioRecuerdos.Actual.Narrar(2);
+        else UtilBucle.Reproducir(vozMadre);
         UtilBucle.Subtitulo(mensajeMadre, duracionMensaje);
     }
 

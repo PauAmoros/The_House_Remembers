@@ -157,7 +157,8 @@ public class Luces : MonoBehaviour
 
     void Update()
     {
-        DetectarInteraccionJugador();
+        if (!VisorObservable.Abierto && !VisorObservable.CambioEsteFrame && !AudioRecuerdos.Terminando)
+            DetectarInteraccionJugador();
 
         // Variación suave tipo luz vieja (solo cuando está prendida y no está en un fallo; en el epílogo la luz es estable)
         if (prendida && !enFallo && Estado != EstadoLuz.EncendidaEstable)
@@ -211,6 +212,21 @@ public class Luces : MonoBehaviour
         DetenerRutina();
         Estado = EstadoLuz.Apagada;
         rutina = StartCoroutine(SecuenciaApagon());
+    }
+
+    public void EstabilizarRecuerdo()
+    {
+        Estado = EstadoLuz.EncendidaEstable;
+        ReiniciarLuces();
+    }
+
+    public void ParpadearRecuerdo()
+    {
+        DetenerRutina();
+        enFallo = false;
+        Estado = EstadoLuz.Inestable;
+        palancaArriba = prendida = true;
+        rutina = StartCoroutine(SecuenciaEncendido());
     }
 
     private void ReiniciarLuces()
@@ -450,5 +466,7 @@ public class Luces : MonoBehaviour
     {
         if (audioSource != null && sonidoParpadeo != null)
             audioSource.PlayOneShot(sonidoParpadeo, Random.Range(0.3f, 0.8f));
+        else if (AudioRecuerdos.Actual)
+            AudioRecuerdos.Actual.Parpadeo(this);
     }
 }

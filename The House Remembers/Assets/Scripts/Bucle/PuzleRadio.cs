@@ -9,7 +9,7 @@ using UnityEngine.Events;
 ///  2. Al leer la nota, la radio se vuelve interactuable (sale la mano en la mira).
 ///  3. Con E se apaga: suena la frase del padre con subtítulo y el recuerdo queda resuelto.
 ///
-/// El sonido de la radio lo pone InterfazCasa y se para solo al resolverse el recuerdo.
+/// El sonido de la radio lo pone AudioRecuerdos y se para solo al resolverse el recuerdo.
 /// </summary>
 public class PuzleRadio : MonoBehaviour
 {
@@ -105,7 +105,8 @@ public class PuzleRadio : MonoBehaviour
         Apagada = true;
         UtilBucle.PonerInteractuable(gameObject, false, null);
 
-        UtilBucle.Reproducir(vozPadre);
+        if (AudioRecuerdos.Actual) AudioRecuerdos.Actual.Narrar(1);
+        else UtilBucle.Reproducir(vozPadre);
         UtilBucle.Subtitulo(frasePadre, duracionFrase);
         GestorBucle.Instancia.MarcarRecuerdoResuelto();
         alApagar?.Invoke();
