@@ -29,10 +29,19 @@ public class ObjetoDeFase : MonoBehaviour
     Quaternion rotacionInicial;
     bool estadoGuardado;
 
+    /// <summary>Todas las fases marcadas (valor por defecto de los campos de tipo Fases).</summary>
+    public const Fases TodasLasFases = Fases.Prologo | Fases.Radio | Fases.Fotografia | Fases.Peluche | Fases.Epilogo;
+
+    /// <summary>True si en 'fases' está marcada la fase indicada (0 a 4).</summary>
+    public static bool Contiene(Fases fases, int fase)
+    {
+        return fase >= 0 && ((int)fases & (1 << fase)) != 0;
+    }
+
     /// <summary>True si el objeto debe estar activo en esa fase.</summary>
     public bool EstaActivoEn(int fase)
     {
-        return ((int)activoEnFases & (1 << fase)) != 0;
+        return Contiene(activoEnFases, fase);
     }
 
     /// <summary>Lo llama el GestorBucle al empezar la partida.</summary>

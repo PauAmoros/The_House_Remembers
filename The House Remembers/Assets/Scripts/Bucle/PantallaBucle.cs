@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +15,7 @@ public class PantallaBucle : MonoBehaviour
     Text textoMensaje;
     Text textoPruebas;
     Coroutine rutinaMensaje;
+    readonly Queue<KeyValuePair<string, float>> colaMensajes = new Queue<KeyValuePair<string, float>>();
 
     /// <summary>Crea el Canvas con el fundido y los textos.</summary>
     public static PantallaBucle Crear(Font fuente)
@@ -68,8 +70,16 @@ public class PantallaBucle : MonoBehaviour
     /// <summary>Muestra un mensaje en la parte baja de la pantalla durante unos segundos.</summary>
     public void MostrarMensaje(string texto, float segundos)
     {
+        colaMensajes.Clear();
         if (rutinaMensaje != null) StopCoroutine(rutinaMensaje);
         rutinaMensaje = StartCoroutine(RutinaMensaje(texto, segundos));
+    }
+
+    /// <summary>Muestra un mensaje cuando termine el que está en pantalla (o ya, si no hay ninguno).</summary>
+    public void EncolarMensaje(string texto, float segundos)
+    {
+        if (rutinaMensaje == null) MostrarMensaje(texto, segundos);
+        else colaMensajes.Enqueue(new KeyValuePair<string, float>(texto, segundos));
     }
 
     /// <summary>Muestra el texto de pruebas (fase actual). Con null o vacío se oculta.</summary>
@@ -86,6 +96,12 @@ public class PantallaBucle : MonoBehaviour
         yield return new WaitForSecondsRealtime(segundos);
         yield return Desvanecer(grupoMensaje, 0f, 0.6f);
         rutinaMensaje = null;
+
+        if (colaMensajes.Count > 0)
+        {
+            KeyValuePair<string, float> siguiente = colaMensajes.Dequeue();
+            rutinaMensaje = StartCoroutine(RutinaMensaje(siguiente.Key, siguiente.Value));
+        }
     }
 
     static IEnumerator Desvanecer(CanvasGroup grupo, float objetivo, float duracion)

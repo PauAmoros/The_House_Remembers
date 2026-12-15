@@ -17,6 +17,9 @@ public class TriggerSalidaBucle : MonoBehaviour
     void Awake()
     {
         GetComponent<BoxCollider>().isTrigger = true;
+
+        // Capa "Ignore Raycast": así la caja invisible no tapa el rayo con el que se interactúa (puertas, cajones...)
+        gameObject.layer = 2;
     }
 
     void OnTriggerEnter(Collider other)

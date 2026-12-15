@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -63,7 +62,7 @@ public class GestorBucle : MonoBehaviour
     public bool cargarCheckpointAlEmpezar = false;
 
     [Header("Pruebas")]
-    [Tooltip("Muestra la fase en pantalla y permite pulsar P para dar el recuerdo por resuelto. Desmárcalo en la versión final.")]
+    [Tooltip("Muestra arriba a la izquierda en qué fase estás. Desmárcalo en la versión final.")]
     public bool modoPruebas = true;
 
     /// <summary>Fase actual (0 a 4).</summary>
@@ -151,14 +150,6 @@ public class GestorBucle : MonoBehaviour
         if (Instancia == this) Instancia = null;
     }
 
-    void Update()
-    {
-        if (modoPruebas && Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame)
-        {
-            MarcarRecuerdoResuelto();
-        }
-    }
-
     // ------------------------------------------------------------------
     //  Métodos para llamar desde otros scripts
     // ------------------------------------------------------------------
@@ -188,13 +179,27 @@ public class GestorBucle : MonoBehaviour
         RecuerdoResuelto = true;
         Debug.Log("GestorBucle: recuerdo de la fase " + FaseActual + " resuelto.");
 
-        if (!string.IsNullOrEmpty(mensajeRecuerdoResuelto))
-        {
-            pantalla.MostrarMensaje(mensajeRecuerdoResuelto, duracionMensaje);
-        }
+        // Se pone a la cola para no tapar el subtítulo que haya mostrado el puzle (la frase del padre, por ejemplo)
+        EncolarMensaje(mensajeRecuerdoResuelto, duracionMensaje);
 
         AlResolverRecuerdo?.Invoke(FaseActual);
         ActualizarTextoPruebas();
+    }
+
+    /// <summary>
+    /// Muestra un texto (subtítulo o aviso) en la parte baja de la pantalla, sustituyendo al que hubiera.
+    /// </summary>
+    public void MostrarMensaje(string texto, float segundos)
+    {
+        if (pantalla != null && !string.IsNullOrEmpty(texto)) pantalla.MostrarMensaje(texto, segundos);
+    }
+
+    /// <summary>
+    /// Igual que MostrarMensaje, pero si ya hay un mensaje en pantalla espera a que termine.
+    /// </summary>
+    public void EncolarMensaje(string texto, float segundos)
+    {
+        if (pantalla != null && !string.IsNullOrEmpty(texto)) pantalla.EncolarMensaje(texto, segundos);
     }
 
     /// <summary>
@@ -288,12 +293,7 @@ public class GestorBucle : MonoBehaviour
             return;
         }
 
-        string estado;
-        if (FaseActual == FasePrologo) estado = "cruza la puerta del fondo";
-        else if (FaseActual == FaseEpilogo) estado = "busca la salida";
-        else estado = RecuerdoResuelto ? "recuerdo resuelto" : "recuerdo sin resolver  [P = resolver]";
-
-        pantalla.TextoPruebas("Fase " + FaseActual + " · " + NombreFase(FaseActual) + "  —  " + estado);
+        pantalla.TextoPruebas("Fase " + FaseActual + " · " + NombreFase(FaseActual));
     }
 
     public static string NombreFase(int fase)
@@ -301,9 +301,9 @@ public class GestorBucle : MonoBehaviour
         switch (fase)
         {
             case 0: return "Prólogo";
-            case 1: return "Recuerdo I (radio)";
-            case 2: return "Recuerdo II (fotografía)";
-            case 3: return "Recuerdo III (peluche)";
+            case 1: return "Recuerdo I";
+            case 2: return "Recuerdo II";
+            case 3: return "Recuerdo III";
             case 4: return "Epílogo";
             default: return "?";
         }
