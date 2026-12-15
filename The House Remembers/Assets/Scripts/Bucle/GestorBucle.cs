@@ -295,6 +295,12 @@ public class GestorBucle : MonoBehaviour
         ActualizarTextoPruebas();
     }
 
+    // Al marcar/desmarcar "Modo Pruebas" durante el Play, el texto se actualiza al instante
+    void OnValidate()
+    {
+        if (Application.isPlaying) ActualizarTextoPruebas();
+    }
+
     void ActualizarTextoPruebas()
     {
         if (pantalla == null) return;
