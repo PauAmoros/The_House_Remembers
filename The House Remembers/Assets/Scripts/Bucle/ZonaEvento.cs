@@ -27,6 +27,9 @@ public class ZonaEvento : MonoBehaviour
              "su script PruebaPuerta se busca solo, aunque esté en una pieza de dentro")]
     public GameObject puertaQueSeCierra;
 
+    [Tooltip("Si está marcado, la puerta quedará bloqueada tras cerrarse hasta que otro evento llame a DesbloquearPuerta()")]
+    public bool bloquearPuertaAlCerrar = true;
+
     [Tooltip("Objetos que están ocultos en estas fases y aparecen al entrar (juguetes, fotos...)")]
     public GameObject[] mostrarAlEntrar;
 
@@ -77,6 +80,8 @@ public class ZonaEvento : MonoBehaviour
     {
         Activada = false;
 
+        if (puerta != null) puerta.DesbloquearPuerta();
+
         // En las fases de la zona, los objetos esperan ocultos a que entre el jugador
         bool ocultar = ObjetoDeFase.Contiene(activaEnFases, fase);
         foreach (GameObject objeto in mostrarAlEntrar)
@@ -94,7 +99,11 @@ public class ZonaEvento : MonoBehaviour
 
         Activada = true;
 
-        if (puerta != null && puerta.EstaAbierta) puerta.AlternarEstadoPuerta();
+        if (puerta != null)
+        {
+            if (puerta.EstaAbierta) puerta.AlternarEstadoPuerta();
+            if (bloquearPuertaAlCerrar) puerta.BloquearPuerta();
+        }
 
         foreach (GameObject objeto in mostrarAlEntrar)
         {

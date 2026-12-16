@@ -10,8 +10,8 @@ public sealed class AudioRecuerdos : MonoBehaviour
     public const string FraseLucia = "Daniel, solo quería que te quedaras conmigo.";
 
     [Range(0,1)] public float ambiente = .17f;
-    [Range(0,1)] public float lluvia = .055f;
-    [Range(0,1)] public float reloj = .09f;
+    [Range(0,1)] public float lluvia = 0f;
+    [Range(0,1)] public float reloj = .60f;
     [Range(0,1)] public float golpes = .66f;
     [Range(0,1)] public float voces = .91f;
     [Range(0,1)] public float reacciones = .33f;

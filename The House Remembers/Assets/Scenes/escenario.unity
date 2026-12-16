@@ -4061,6 +4061,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
   anguloApertura: 90
   velocidadApertura: 3
+  bloqueada: 0
   distanciaInteraccion: 3
   fuenteAudio: {fileID: 300258100}
   sonidoAbrir: {fileID: 8300000, guid: e5c88df8a7452d040bf4d11aab5e2965, type: 3}
@@ -8413,9 +8414,15 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4580640118240155576, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1519614981}
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1360119055}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1360119060}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!1001 &591165731
 PrefabInstance:
@@ -12116,6 +12123,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8748797831416628104, guid: 6130c0222f26e7c4986fbe2ddac13dcc, type: 3}
   m_PrefabInstance: {fileID: 929101980}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &938679721 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+  m_PrefabInstance: {fileID: 1886750977}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &938679726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938679721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb75385e4d5bfa4598e3b78a5472b3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
+  anguloApertura: 90
+  velocidadApertura: 3
+  bloqueada: 0
+  distanciaInteraccion: 3
+  fuenteAudio: {fileID: 0}
+  sonidoAbrir: {fileID: 0}
+  sonidoCerrar: {fileID: 0}
+  volumenSonido: 0.8
 --- !u!1001 &946386169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13620,6 +13652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
   anguloApertura: 90
   velocidadApertura: 3
+  bloqueada: 0
   distanciaInteraccion: 3
   fuenteAudio: {fileID: 0}
   sonidoAbrir: {fileID: 0}
@@ -14469,6 +14502,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5662861862847067993, guid: fa76e72fda7c17a4aae482291a14b68b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1786416091}
+    - targetCorrespondingSourceObject: {fileID: 5662861862847067993, guid: fa76e72fda7c17a4aae482291a14b68b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1786416095}
   m_SourcePrefab: {fileID: 100100000, guid: fa76e72fda7c17a4aae482291a14b68b, type: 3}
 --- !u!4 &1184302074 stripped
 Transform:
@@ -15662,6 +15698,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 748113345745630494, guid: 7bdde7ff3b8673e4dabf168f11f76755, type: 3}
   m_PrefabInstance: {fileID: 1289321156}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1297028280 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4580640118240155576, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+  m_PrefabInstance: {fileID: 1886750977}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1297028282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297028280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbfd62a5886d336448b3c274cd26b2ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CerraduraPorFase
+  faseDesbloqueo: 5
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1 &1302468627
 GameObject:
   m_ObjectHideFlags: 0
@@ -16293,6 +16351,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1360119060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360119050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bb75385e4d5bfa4598e3b78a5472b3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
+  anguloApertura: 90
+  velocidadApertura: 3
+  bloqueada: 0
+  distanciaInteraccion: 3
+  fuenteAudio: {fileID: 0}
+  sonidoAbrir: {fileID: 0}
+  sonidoCerrar: {fileID: 0}
+  volumenSonido: 0.8
 --- !u!1001 &1367295411
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16964,6 +17042,7 @@ MonoBehaviour:
   unaVezPorVuelta: 1
   requiereZona: {fileID: 0}
   puertaQueSeCierra: {fileID: 809019329}
+  bloquearPuertaAlCerrar: 1
   mostrarAlEntrar: []
   alEntrar:
     m_PersistentCalls:
@@ -18274,6 +18353,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: de1712620d1ab4846a5fc78efd6ecc1c, type: 3}
   m_PrefabInstance: {fileID: 1519158412}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1519614979 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4580640118240155576, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+  m_PrefabInstance: {fileID: 587999923}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1519614981
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519614979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbfd62a5886d336448b3c274cd26b2ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CerraduraPorFase
+  faseDesbloqueo: 5
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1 &1524375403
 GameObject:
   m_ObjectHideFlags: 0
@@ -20502,6 +20603,7 @@ MonoBehaviour:
   unaVezPorVuelta: 1
   requiereZona: {fileID: 0}
   puertaQueSeCierra: {fileID: 0}
+  bloquearPuertaAlCerrar: 1
   mostrarAlEntrar: []
   alEntrar:
     m_PersistentCalls:
@@ -21799,6 +21901,20 @@ MonoBehaviour:
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 0
   margenTexto: 0.1
+--- !u!114 &1786416095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1786416086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed83c25e7f5888a4c9d3ea37726a2925, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjetoDeFase
+  activoEnFases: 4
+  restablecerPosicion: 1
 --- !u!1 &1787571034
 GameObject:
   m_ObjectHideFlags: 0
@@ -22879,6 +22995,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8135595791629227485, guid: 86ae98cbfa4474b4cac0c6081690f2b7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2107054800}
+    - targetCorrespondingSourceObject: {fileID: 8135595791629227485, guid: 86ae98cbfa4474b4cac0c6081690f2b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2107054805}
   m_SourcePrefab: {fileID: 100100000, guid: 86ae98cbfa4474b4cac0c6081690f2b7, type: 3}
 --- !u!4 &1884172347 stripped
 Transform:
@@ -22948,7 +23067,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4580640118240155576, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1297028282}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 938679726}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!1 &1887063478 stripped
 GameObject:
@@ -24688,6 +24813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
   anguloApertura: 90
   velocidadApertura: 3
+  bloqueada: 0
   distanciaInteraccion: 3
   fuenteAudio: {fileID: 2052145667}
   sonidoAbrir: {fileID: 8300000, guid: e5c88df8a7452d040bf4d11aab5e2965, type: 3}
@@ -25260,6 +25386,41 @@ MonoBehaviour:
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 4
   margenTexto: 0.1
+--- !u!114 &2107054805
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2107054795}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3041ac4e15c89d4ba75c907636b27b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventoObservable
+  distanciaInteraccion: 3
+  puertaBloqueada: {fileID: 2052145666}
+  mensajePuertaCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoPuertaCerrada: {fileID: 0}
+  alAbrir:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2052145666}
+        m_TargetAssemblyTypeName: PruebaPuerta, Assembly-CSharp
+        m_MethodName: DesbloquearPuerta
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  alCerrar:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2107691936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27139,6 +27300,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PruebaPuerta
   anguloApertura: 90
   velocidadApertura: 3
+  bloqueada: 0
   distanciaInteraccion: 3
   fuenteAudio: {fileID: 300258100}
   sonidoAbrir: {fileID: 8300000, guid: e5c88df8a7452d040bf4d11aab5e2965, type: 3}

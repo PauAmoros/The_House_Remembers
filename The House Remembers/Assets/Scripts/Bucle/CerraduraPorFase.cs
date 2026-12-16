@@ -9,7 +9,7 @@ using UnityEngine;
 public class CerraduraPorFase : MonoBehaviour
 {
     [Tooltip("Fase a partir de la cual se puede abrir la puerta")]
-    [Range(0, 4)] public int faseDesbloqueo = 2;
+    [Range(0, 5)] public int faseDesbloqueo = 2;
 
     [Tooltip("Aviso al intentar abrirla mientras está cerrada")]
     public string mensajeCerrada = "Está cerrada.";

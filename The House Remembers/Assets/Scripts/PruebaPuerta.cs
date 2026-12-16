@@ -10,6 +10,10 @@ public class PruebaPuerta : MonoBehaviour
     [Tooltip("Velocidad de movimiento de la puerta")]
     public float velocidadApertura = 3f;
 
+    [Header("Estado")]
+    [Tooltip("Si está marcada, el jugador no podrá abrir ni cerrar la puerta hasta que se desbloquee")]
+    public bool bloqueada = false;
+
     [Header("Prueba manual en Editor")]
     [Tooltip("Distancia máxima a la que el jugador puede interactuar")]
     public float distanciaInteraccion = 3f;
@@ -29,6 +33,9 @@ public class PruebaPuerta : MonoBehaviour
 
     /// <summary>Indica si la puerta está abierta (o abriéndose).</summary>
     public bool EstaAbierta => estaAbierta;
+
+    /// <summary>Indica si la puerta está bloqueada actualmente.</summary>
+    public bool EstaBloqueada => bloqueada;
 
     void Start()
     {
@@ -77,6 +84,8 @@ public class PruebaPuerta : MonoBehaviour
 
     public void AlternarEstadoPuerta()
     {
+        if (bloqueada) return;
+
         estaAbierta = !estaAbierta;
 
         AudioClip sonido = estaAbierta ? sonidoAbrir : sonidoCerrar;
@@ -87,6 +96,18 @@ public class PruebaPuerta : MonoBehaviour
             fuenteAudio.Stop();
             fuenteAudio.PlayOneShot(sonido, volumenSonido);
         }
+    }
+
+    /// <summary>Bloquea la puerta para impedir que el jugador la abra.</summary>
+    public void BloquearPuerta()
+    {
+        bloqueada = true;
+    }
+
+    /// <summary>Desbloquea la puerta para que vuelva a ser interactuable.</summary>
+    public void DesbloquearPuerta()
+    {
+        bloqueada = false;
     }
 
     /// <summary>
