@@ -42,6 +42,9 @@ public class GestorBucle : MonoBehaviour
     [Tooltip("Cerrar todas las puertas de la casa cada vez que el jugador vuelve al recibidor.")]
     public bool cerrarPuertasEnCadaVuelta = true;
 
+    [Tooltip("Cerrar todos los cajones de la casa cada vez que el jugador vuelve al recibidor.")]
+    public bool cerrarCajonesEnCadaVuelta = true;
+
     [Header("Transición")]
     [Tooltip("Segundos que tarda la pantalla en fundirse a negro (y en volver).")]
     public float duracionFundido = 0.35f;
@@ -95,6 +98,7 @@ public class GestorBucle : MonoBehaviour
     Quaternion rotacionAparicion;
     readonly List<ObjetoDeFase> objetosDeFase = new List<ObjetoDeFase>();
     readonly List<PruebaPuerta> puertas = new List<PruebaPuerta>();
+    readonly List<Cajon> cajones = new List<Cajon>();
     PantallaBucle pantalla;
 
     void Awake()
@@ -152,6 +156,7 @@ public class GestorBucle : MonoBehaviour
         // Objetos que cambian según la fase y puertas que se cierran en cada vuelta
         BuscarEnEscena(objetosDeFase);
         BuscarEnEscena(puertas);
+        BuscarEnEscena(cajones);
         foreach (ObjetoDeFase objeto in objetosDeFase) objeto.GuardarEstadoInicial();
 
         EmpezarFase();
@@ -288,6 +293,14 @@ public class GestorBucle : MonoBehaviour
             foreach (PruebaPuerta puerta in puertas)
             {
                 if (puerta != null) puerta.CerrarAlInstante();
+            }
+        }
+
+        if (cerrarCajonesEnCadaVuelta)
+        {
+            foreach (Cajon cajon in cajones)
+            {
+                if (cajon != null) cajon.CerrarAlInstante();
             }
         }
 

@@ -24,11 +24,13 @@ public class CerraduraPorFase : MonoBehaviour
     public bool Cerrada => GestorBucle.Instancia != null && GestorBucle.Instancia.FaseActual < faseDesbloqueo;
 
     PruebaPuerta[] puertas;
+    BloqueoEnEpilogo bloqueoEpilogo;
     bool suscrito;
 
     void Awake()
     {
         puertas = GetComponentsInChildren<PruebaPuerta>(true);
+        bloqueoEpilogo = GetComponentInChildren<BloqueoEnEpilogo>(true);
 
         if (puertas.Length == 0)
             Debug.LogWarning("CerraduraPorFase: '" + name + "' no tiene ningún script PruebaPuerta (ni en sus hijos).");
@@ -55,10 +57,11 @@ public class CerraduraPorFase : MonoBehaviour
     // que también desactiva las puertas mientras está abierto
     void AplicarFase(int fase)
     {
+        bool bloquearPorEpilogo = bloqueoEpilogo != null && bloqueoEpilogo.BloqueadaAhora;
         // Con el script de la puerta desactivado, la E no la abre
         foreach (PruebaPuerta puerta in puertas)
         {
-            if (puerta != null) puerta.enabled = !Cerrada;
+            if (puerta != null) puerta.enabled = !Cerrada && !bloquearPorEpilogo;
         }
     }
 

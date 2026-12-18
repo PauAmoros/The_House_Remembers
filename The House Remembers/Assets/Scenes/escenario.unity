@@ -4121,6 +4121,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 300258100}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 300258105}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!4 &300258093 stripped
 Transform:
@@ -4249,6 +4252,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &300258105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 300258094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
+  faseBloqueo: 4
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1 &304384835
 GameObject:
   m_ObjectHideFlags: 0
@@ -8641,6 +8661,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1360119060}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1360119065}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!1001 &591165731
 PrefabInstance:
@@ -12493,6 +12516,23 @@ MonoBehaviour:
   sonidoAbrir: {fileID: 0}
   sonidoCerrar: {fileID: 0}
   volumenSonido: 0.8
+--- !u!114 &938679731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 938679721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
+  faseBloqueo: 4
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1001 &946386169
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16918,6 +16958,23 @@ MonoBehaviour:
   sonidoAbrir: {fileID: 0}
   sonidoCerrar: {fileID: 0}
   volumenSonido: 0.8
+--- !u!114 &1360119065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1360119050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
+  faseBloqueo: 4
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1001 &1367295411
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18413,6 +18470,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1476168605}
   - component: {fileID: 1476168604}
+  - component: {fileID: 1476168606}
   m_Layer: 0
   m_Name: GestorBucle
   m_TagString: Untagged
@@ -18434,8 +18492,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorBucle
   jugador: {fileID: 0}
   puntoAparicion: {fileID: 0}
-  faseInicial: 0
+  faseInicial: 3
   cerrarPuertasEnCadaVuelta: 1
+  cerrarCajonesEnCadaVuelta: 1
   duracionFundido: 0.35
   tiempoEnNegro: 0.25
   mensajeFallo: "Todav\xEDa hay algo que no has visto"
@@ -18459,6 +18518,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1476168606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476168603}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e01d05115d9dd743adfa1eb799e0cce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SubtituloEpilogo
+  mensaje: Encuentra la salida
+  tamanoTexto: 24
+  colorTexto: {r: 1, g: 1, b: 1, a: 1}
+  colorFondo: {r: 0, g: 0, b: 0, a: 0.55}
+  margenInferior: 100
+  mostrarAhora: 0
 --- !u!1 &1478447718 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: 5d1d7ae076960484b9461d94bf959c67, type: 3}
@@ -23758,6 +23835,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 938679726}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 938679731}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!1 &1887063478 stripped
 GameObject:
@@ -25472,6 +25552,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2052145667}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2052145672}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!4 &2052145664 stripped
 Transform:
@@ -25600,6 +25683,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2052145672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052145665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
+  faseBloqueo: 4
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!1001 &2060985694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26059,7 +26159,8 @@ MonoBehaviour:
   texto: Observar
   titulo: Nota de la madre
   imagen: {fileID: 2800000, guid: 08a26f246fc5b204a9fd6722c5d8b7ec, type: 3}
-  contenido: "Solo te quedaste con la mitad de lo que pas\xF3."
+  contenido: "Solo te quedaste con la mitad de lo que pas\xF3. Esta casa aun tiene
+    muy buenos recuerdos enmarcados..."
   sePuedeGirar: 0
   inspeccion3D: 0
   modelo3D: {fileID: 0}
@@ -26930,6 +27031,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7671681591881962735}
+    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7671681591881962740}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!4 &1714158924170724890
 Transform:
@@ -28087,6 +28191,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7671681591881962740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7671681591881962729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
+  faseBloqueo: 4
+  mensajeCerrada: "Est\xE1 cerrada."
+  duracionMensaje: 2
+  sonidoCerrada: {fileID: 0}
+  distanciaInteraccion: 3
 --- !u!33 &8179473701204251609
 MeshFilter:
   m_ObjectHideFlags: 0

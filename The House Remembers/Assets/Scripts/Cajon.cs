@@ -23,6 +23,7 @@ public class Cajon : MonoBehaviour
     private bool estaAbierto = false;
 
     /// <summary>Indica si el cajón está abierto (o abriéndose).</summary>
+    private bool inicializado = false;
     public bool EstaAbierto => estaAbierto;
     private Vector3 posicionCerrada;
     private Vector3 posicionAbierta;
@@ -31,6 +32,7 @@ public class Cajon : MonoBehaviour
     {
         posicionCerrada = transform.localPosition;
         posicionAbierta = posicionCerrada + new Vector3(0f, 0f, desplazamientoZ);
+        inicializado = true;
     }
 
     private void Update()
@@ -70,5 +72,17 @@ public class Cajon : MonoBehaviour
         }
         else if (AudioRecuerdos.Actual)
             AudioRecuerdos.Actual.CajonEn(transform, estaAbierto, volumen);
+    }
+
+    ///<summary>
+    /// Cierra el cajón sin animación (lo usa el GestorBucle al reiniciar el bucle o cambiar de fase).
+    /// </summary>
+    public void CerrarAlInstante()
+    {
+        estaAbierto = false;
+        if (inicializado)
+        {
+            transform.localPosition = posicionCerrada;
+        }
     }
 }
