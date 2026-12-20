@@ -32,10 +32,6 @@ public class Mira : MonoBehaviour
     [Tooltip("Hasta qué profundidad (metros) detrás del collider de un cajón se buscan notas u objetos dentro")]
     public float distanciaDentroCajon = 0.6f;
 
-    [Header("Observar")]
-    [Tooltip("Tecla para abrir/cerrar el visor de notas y fotos")]
-    public Key teclaObservar = Key.G;
-
     [Header("Depuración")]
     [Tooltip("Muestra arriba a la izquierda todo lo que atraviesa el rayo de la mira (para buscar problemas)")]
     public bool mostrarDepuracion = false;
@@ -177,9 +173,9 @@ public class Mira : MonoBehaviour
         {
             Resaltar(obs.transform);
             Marcar(Tipo.Observable, $"[E] {QuitarTecla(obs.texto)}");
-            if (Keyboard.current != null &&
-                (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current[teclaObservar].wasPressedThisFrame))
-                VisorObservable.Abrir(obs, teclaObservar);
+            // Todo se hace con E: también abrir y cerrar notas y fotos
+            if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+                VisorObservable.Abrir(obs, Key.E);
             return true;
         }
 

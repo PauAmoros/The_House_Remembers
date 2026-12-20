@@ -8,7 +8,7 @@ using UnityEngine;
 /// </summary>
 public class Observable : MonoBehaviour
 {
-    [Tooltip("Texto que aparece bajo la mira al apuntar a este objeto. La tecla se añade sola delante (ej. '[G] Observar')")]
+    [Tooltip("Texto que aparece bajo la mira al apuntar a este objeto. La tecla se añade sola delante (ej. '[E] Observar')")]
     public string texto = "Observar";
 
     [Header("Contenido del visor")]

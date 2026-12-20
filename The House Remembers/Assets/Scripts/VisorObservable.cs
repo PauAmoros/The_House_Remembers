@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 /// Pantalla que muestra una nota o una foto (un Observable).
 /// No hace falta ponerlo en la escena: se crea solo la primera vez que se abre.
 /// Mientras está abierto el jugador no puede moverse ni girar la cámara.
-/// Se cierra con la misma tecla de observar (G por defecto) o Esc.
+/// Se cierra con E o Esc.
 /// </summary>
 [AddComponentMenu("")] // Oculto en "Add Component": no se pone en objetos, se crea solo
 public class VisorObservable : MonoBehaviour
@@ -22,7 +22,7 @@ public class VisorObservable : MonoBehaviour
 
     public static Observable Actual => instancia ? instancia.actual : null;
     private Observable actual;
-    private Key teclaCerrar = Key.G;
+    private Key teclaCerrar = Key.E;
     private int frameApertura = -1;
     private int frameCierre = -1;
     private FirstPersonController jugador;
