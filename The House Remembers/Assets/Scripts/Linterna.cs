@@ -25,10 +25,6 @@ public class Linterna : MonoBehaviour
     [Tooltip("Desde qué fase se puede usar la linterna. 0 = desde el inicio.\n" +
              "0 Prólogo, 1 Radio, 2 Fotografía, 3 Peluche, 4 Epílogo")]
     [Range(0, 4)] public int faseDisponible = 0;
-    [Tooltip("Muestra un aviso en pantalla la primera vez que la linterna se puede usar")]
-    public bool mostrarAviso = true;
-    public string textoAviso = "[F] Linterna";
-    public float duracionAviso = 4f;
 
     [Header("Movimiento (sensación de llevarla en la mano)")]
     [Tooltip("Posición respecto a la cámara (derecha, arriba, adelante)")]
@@ -49,9 +45,6 @@ public class Linterna : MonoBehaviour
     private bool prendida;
     private Coroutine rutinaParpadeo;
     private bool suscrito;
-    private bool avisoMostrado;
-    private float finAviso;
-    private GUIStyle estiloAviso;
 
     /// <summary>True si en la fase actual se puede usar la linterna.</summary>
     public bool Disponible =>
@@ -92,7 +85,6 @@ public class Linterna : MonoBehaviour
             GestorBucle.Instancia.AlEmpezarFase += AlEmpezarFase;
             suscrito = true;
         }
-        RevisarAviso();
     }
 
     /// <summary>Copia los valores del Inspector a la luz.</summary>
@@ -119,42 +111,11 @@ public class Linterna : MonoBehaviour
             Alternar();
     }
 
-    /// <summary>En cada vuelta: si en esta fase no está disponible se apaga; si recién se desbloquea, se avisa.</summary>
+    /// <summary>En cada vuelta: si en esta fase no está disponible se apaga.
+    /// Los controles se explican en la nota de instrucciones del inicio (InstruccionesInicio).</summary>
     private void AlEmpezarFase(int fase)
     {
         if (!Disponible && prendida) Alternar();
-        RevisarAviso();
-    }
-
-    private void RevisarAviso()
-    {
-        if (!mostrarAviso || avisoMostrado || !Disponible) return;
-        avisoMostrado = true;
-        finAviso = Time.time + duracionAviso;
-    }
-
-    void OnGUI()
-    {
-        if (Time.time > finAviso) return;
-
-        if (estiloAviso == null)
-        {
-            estiloAviso = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleCenter,
-                fontSize = 18,
-                fontStyle = FontStyle.Bold
-            };
-        }
-
-        // Se desvanece en el último segundo
-        float alpha = Mathf.Clamp01(finAviso - Time.time);
-        Rect r = new Rect(Screen.width / 2f - 150f, Screen.height * 0.78f, 300f, 30f);
-
-        estiloAviso.normal.textColor = new Color(0f, 0f, 0f, 0.7f * alpha);
-        GUI.Label(new Rect(r.x + 1f, r.y + 1f, r.width, r.height), textoAviso, estiloAviso);
-        estiloAviso.normal.textColor = new Color(0.85f, 0.83f, 0.8f, alpha);
-        GUI.Label(r, textoAviso, estiloAviso);
     }
 
     void LateUpdate()

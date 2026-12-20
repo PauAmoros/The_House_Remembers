@@ -11972,16 +11972,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Linterna
   luz: {fileID: 0}
-  intensidad: 12
-  alcance: 15
-  anguloCono: 35
+  intensidad: 40
+  alcance: 20
+  anguloCono: 40
   bordeDefinido: 0.6
   color: {r: 1, g: 0.9490196, b: 0.8784314, a: 1}
   empiezaPrendida: 0
   faseDisponible: 0
-  mostrarAviso: 1
-  textoAviso: '[F] Linterna'
-  duracionAviso: 4
   offset: {x: 0.25, y: -0.2, z: 0.2}
   suavizadoRotacion: 12
   parpadea: 1

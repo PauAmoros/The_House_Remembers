@@ -51,6 +51,10 @@ public class Observable : MonoBehaviour
 
     public TextAnchor alineacion = TextAnchor.UpperLeft;
 
+    [Tooltip("Si el texto no cabe, se puede bajar con la rueda del ratón o las flechas (y aparece una flecha ▼). " +
+             "Si no está marcado, la letra se reduce hasta que quepa")]
+    public bool desplazable = false;
+
     [Tooltip("Margen interior del texto sobre la imagen (proporción: 0.1 = 10% de cada lado)")]
     [Range(0f, 0.4f)]
     public float margenTexto = 0.1f;

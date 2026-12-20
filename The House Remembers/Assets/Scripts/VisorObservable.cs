@@ -33,6 +33,8 @@ public class VisorObservable : MonoBehaviour
     private GUIStyle estiloAyuda;
 
     private float angulo;          // rotación actual de la imagen (grados)
+    private float desplazamiento, maxDesplazamiento, pasoDesplazamiento = 20f; // notas desplazables (px)
+    private GUIStyle estiloFlecha;
     private Texture2D texturaLuz;  // halo de luz detrás de la imagen
 
     // ---- Inspección 3D ----
@@ -81,6 +83,8 @@ public class VisorObservable : MonoBehaviour
     {
         actual = obs;
         angulo = 0f;
+        desplazamiento = 0f;
+        maxDesplazamiento = 0f;
         frameApertura = Time.frameCount;
 
         jugador = FindFirstObjectByType<FirstPersonController>();
@@ -314,6 +318,24 @@ public class VisorObservable : MonoBehaviour
             return;
         }
 
+        // Bajar/subir el texto de una nota desplazable
+        if (actual.desplazable && maxDesplazamiento > 0f)
+        {
+            float d = 0f;
+            if (Mouse.current != null)
+            {
+                float rueda = Mouse.current.scroll.ReadValue().y;
+                if (Mathf.Abs(rueda) > 0.01f) d -= Mathf.Sign(rueda) * pasoDesplazamiento * 2f;
+            }
+            if (Keyboard.current != null)
+            {
+                float velocidad = pasoDesplazamiento * 8f * Time.unscaledDeltaTime;
+                if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed) d += velocidad;
+                if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed) d -= velocidad;
+            }
+            desplazamiento = Mathf.Clamp(desplazamiento + d, 0f, maxDesplazamiento);
+        }
+
         // Girar la imagen arrastrando con el botón izquierdo
         if (actual.sePuedeGirar && Mouse.current != null && Mouse.current.leftButton.isPressed)
             angulo += Mouse.current.delta.ReadValue().x * velocidadGiro;
@@ -423,6 +445,7 @@ public class VisorObservable : MonoBehaviour
         // Ayuda para cerrar
         string ayuda = $"[E] / [Esc] Cerrar";
         if (actual.sePuedeGirar && hayImagen) ayuda = "Arrastra con el ratón para girar     " + ayuda;
+        if (actual.desplazable && maxDesplazamiento > 0f) ayuda = "Rueda del ratón o ↑ ↓ para leer     " + ayuda;
         GUI.Label(new Rect(0, h - margen - altoAyuda + 10f, w, altoAyuda), ayuda, estiloAyuda);
     }
 
@@ -435,7 +458,40 @@ public class VisorObservable : MonoBehaviour
             : Mathf.Max(10, Mathf.RoundToInt(altoReferencia * 0.06f));
         estiloTexto.normal.textColor = actual.colorTexto;
         estiloTexto.alignment = actual.alineacion;
-        GUI.Label(zona, actual.contenido, estiloTexto);
+
+        var contenidoGUI = new GUIContent(actual.contenido);
+
+        // Nota desplazable: el texto se dibuja entero, recortado a la zona, y se baja con la rueda o las flechas
+        if (actual.desplazable)
+        {
+            float alto = estiloTexto.CalcHeight(contenidoGUI, zona.width);
+            maxDesplazamiento = Mathf.Max(0f, alto - zona.height);
+            pasoDesplazamiento = estiloTexto.lineHeight;
+            desplazamiento = Mathf.Clamp(desplazamiento, 0f, maxDesplazamiento);
+
+            GUI.BeginGroup(zona);
+            GUI.Label(new Rect(0f, -desplazamiento, zona.width, Mathf.Max(alto, zona.height)), contenidoGUI, estiloTexto);
+            GUI.EndGroup();
+
+            if (estiloFlecha == null)
+                estiloFlecha = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            estiloFlecha.fontSize = Mathf.RoundToInt(Mathf.Max(20f, altoReferencia * 0.05f));
+            estiloFlecha.normal.textColor = actual.colorTexto;
+            float altoFlecha = estiloFlecha.fontSize * 1.4f;
+            if (desplazamiento < maxDesplazamiento - 1f)
+                GUI.Label(new Rect(zona.x, zona.yMax, zona.width, altoFlecha), "▼", estiloFlecha);
+            if (desplazamiento > 1f)
+                GUI.Label(new Rect(zona.x, zona.y - altoFlecha, zona.width, altoFlecha), "▲", estiloFlecha);
+            return;
+        }
+
+        // En tamaño automático, si el texto no cabe se reduce la letra hasta que quepa entero
+        if (actual.tamanoFuente <= 0)
+        {
+            while (estiloTexto.fontSize > 10 && estiloTexto.CalcHeight(contenidoGUI, zona.width) > zona.height)
+                estiloTexto.fontSize--;
+        }
+        GUI.Label(zona, contenidoGUI, estiloTexto);
     }
 
     // Textura de halo: blanco en el centro que se desvanece hacia los bordes
