@@ -2310,6 +2310,7 @@ MonoBehaviour:
   tamanoFuente: 0
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 0
+  desplazable: 0
   margenTexto: 0.1
 --- !u!1001 &163145549
 PrefabInstance:
@@ -4151,7 +4152,7 @@ MonoBehaviour:
   velocidadApertura: 3
   bloqueada: 0
   distanciaInteraccion: 3
-  fuenteAudio: {fileID: 300258100}
+  fuenteAudio: {fileID: 1360119055}
   sonidoAbrir: {fileID: 8300000, guid: e5c88df8a7452d040bf4d11aab5e2965, type: 3}
   sonidoCerrar: {fileID: 8300000, guid: 31b8990a1b9d72045abeda157e2ecd14, type: 3}
   volumenSonido: 0.8
@@ -11956,7 +11957,6 @@ MonoBehaviour:
   tamanoIcono: 32
   distanciaInteraccion: 3
   distanciaDentroCajon: 0.6
-  teclaObservar: 21
   mostrarDepuracion: 0
   contorno: 1
 --- !u!114 &889881427
@@ -12283,6 +12283,7 @@ MonoBehaviour:
   tamanoFuente: 80
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 4
+  desplazable: 0
   margenTexto: 0.1
 --- !u!114 &899548668
 MonoBehaviour:
@@ -18489,7 +18490,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GestorBucle
   jugador: {fileID: 0}
   puntoAparicion: {fileID: 0}
-  faseInicial: 3
+  faseInicial: 0
   cerrarPuertasEnCadaVuelta: 1
   cerrarCajonesEnCadaVuelta: 1
   duracionFundido: 0.35
@@ -18899,6 +18900,7 @@ MonoBehaviour:
   tamanoFuente: 0
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 0
+  desplazable: 0
   margenTexto: 0.1
 --- !u!1001 &1519158412
 PrefabInstance:
@@ -20572,6 +20574,7 @@ MonoBehaviour:
   tamanoFuente: 80
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 4
+  desplazable: 0
   margenTexto: 0.1
 --- !u!1 &1608615979
 GameObject:
@@ -22658,6 +22661,7 @@ MonoBehaviour:
   tamanoFuente: 0
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 0
+  desplazable: 0
   margenTexto: 0.1
 --- !u!114 &1786416095
 MonoBehaviour:
@@ -23993,6 +23997,7 @@ MonoBehaviour:
   tamanoFuente: 0
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 0
+  desplazable: 0
   margenTexto: 0.1
 --- !u!1 &1895428576
 GameObject:
@@ -26167,6 +26172,7 @@ MonoBehaviour:
   tamanoFuente: 80
   colorTexto: {r: 0.15, g: 0.12, b: 0.1, a: 1}
   alineacion: 4
+  desplazable: 0
   margenTexto: 0.1
 --- !u!114 &2107054805
 MonoBehaviour:
@@ -28087,10 +28093,10 @@ MonoBehaviour:
   velocidadApertura: 3
   bloqueada: 0
   distanciaInteraccion: 3
-  fuenteAudio: {fileID: 300258100}
+  fuenteAudio: {fileID: 7671681591881962735}
   sonidoAbrir: {fileID: 8300000, guid: e5c88df8a7452d040bf4d11aab5e2965, type: 3}
   sonidoCerrar: {fileID: 8300000, guid: 31b8990a1b9d72045abeda157e2ecd14, type: 3}
-  volumenSonido: 1
+  volumenSonido: 0.8
 --- !u!82 &7671681591881962735
 AudioSource:
   m_ObjectHideFlags: 0
@@ -28103,7 +28109,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
