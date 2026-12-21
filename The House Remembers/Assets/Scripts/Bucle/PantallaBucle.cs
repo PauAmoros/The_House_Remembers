@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
+
 /// Fundido a negro y mensajes en pantalla del bucle.
 /// La crea el GestorBucle al darle a Play, así que no hace falta montar ningún Canvas en la escena.
 /// Cuando esté la interfaz definitiva, se puede sustituir sin tocar el resto del bucle.
-/// </summary>
+
 public class PantallaBucle : MonoBehaviour
 {
     CanvasGroup negro;
@@ -17,7 +17,7 @@ public class PantallaBucle : MonoBehaviour
     Coroutine rutinaMensaje;
     readonly Queue<KeyValuePair<string, float>> colaMensajes = new Queue<KeyValuePair<string, float>>();
 
-    /// <summary>Crea el Canvas con el fundido y los textos.</summary>
+    /// Crea el Canvas con el fundido y los textos.
     public static PantallaBucle Crear(Font fuente)
     {
         if (fuente == null) fuente = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -61,7 +61,7 @@ public class PantallaBucle : MonoBehaviour
         return pantalla;
     }
 
-    /// <summary>Funde la pantalla hasta la opacidad indicada (1 = negro total, 0 = se ve todo).</summary>
+    /// Funde la pantalla hasta la opacidad indicada (1 = negro total, 0 = se ve todo).
     public IEnumerator Fundir(float opacidad, float duracion)
     {
         if (opacidad >= 1f)
@@ -74,7 +74,7 @@ public class PantallaBucle : MonoBehaviour
         return Desvanecer(negro, opacidad, duracion);
     }
 
-    /// <summary>Muestra un mensaje en la parte baja de la pantalla durante unos segundos.</summary>
+    /// Muestra un mensaje en la parte baja de la pantalla durante unos segundos.
     public void MostrarMensaje(string texto, float segundos)
     {
         colaMensajes.Clear();
@@ -82,14 +82,14 @@ public class PantallaBucle : MonoBehaviour
         rutinaMensaje = StartCoroutine(RutinaMensaje(texto, segundos));
     }
 
-    /// <summary>Muestra un mensaje cuando termine el que está en pantalla (o ya, si no hay ninguno).</summary>
+    /// Muestra un mensaje cuando termine el que está en pantalla (o ya, si no hay ninguno).
     public void EncolarMensaje(string texto, float segundos)
     {
         if (rutinaMensaje == null) MostrarMensaje(texto, segundos);
         else colaMensajes.Enqueue(new KeyValuePair<string, float>(texto, segundos));
     }
 
-    /// <summary>Muestra el texto de pruebas (fase actual). Con null o vacío se oculta.</summary>
+    /// Muestra el texto de pruebas (fase actual). Con null o vacío se oculta.
     public void TextoPruebas(string texto)
     {
         textoPruebas.enabled = !string.IsNullOrEmpty(texto);

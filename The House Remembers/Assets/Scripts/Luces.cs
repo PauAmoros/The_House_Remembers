@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem; // Requerido para el New Input System
 
-/// <summary>
+
 /// Va en el SWITCH (necesita un Collider). Al mirar el switch y presionar E,
 /// prende/apaga las luces asignadas con un efecto de luz vieja que parpadea.
 ///
 /// Se conecta solo al GestorBucle: en cada fase el switch puede comportarse distinto
 /// (Normal, Inestable, Rota o Apagada). Se configura en "Estado Por Fase".
-/// </summary>
+
 public class Luces : MonoBehaviour
 {
     public enum EstadoLuz
@@ -85,10 +85,10 @@ public class Luces : MonoBehaviour
     [Tooltip("Sonido de chispazo/zumbido en cada parpadeo")]
     public AudioClip sonidoParpadeo;
 
-    /// <summary>Estado actual del switch (según la fase).</summary>
+    /// Estado actual del switch (según la fase).
     public EstadoLuz Estado { get; private set; } = EstadoLuz.Normal;
 
-    /// <summary>True si las luces están prendidas ahora.</summary>
+    /// True si las luces están prendidas ahora.
     public bool Prendida => prendida;
 
     private bool prendida;
@@ -181,7 +181,7 @@ public class Luces : MonoBehaviour
     //  Fases
     // ------------------------------------------------------------------
 
-    /// <summary>Lo llama el GestorBucle al empezar cada vuelta (también si se repite la fase).</summary>
+    /// Lo llama el GestorBucle al empezar cada vuelta (también si se repite la fase).
     public void AplicarFase(int fase)
     {
         Estado = (estadoPorFase != null && fase >= 0 && fase < estadoPorFase.Length)
@@ -191,7 +191,7 @@ public class Luces : MonoBehaviour
         ReiniciarLuces();
     }
 
-    /// <summary>Cambia el estado a mano desde otro script (por ejemplo, un evento de la historia).</summary>
+    /// Cambia el estado a mano desde otro script (por ejemplo, un evento de la historia).
     public void CambiarEstado(EstadoLuz nuevoEstado)
     {
         Estado = nuevoEstado;
@@ -203,10 +203,10 @@ public class Luces : MonoBehaviour
         }
     }
 
-    /// <summary>
+    /// 
     /// Apagón dramático: las luces parpadean fuerte y se mueren.
     /// Quedan sin corriente hasta la siguiente vuelta. Se puede llamar desde un trigger o evento.
-    /// </summary>
+    /// 
     public void ProvocarApagon()
     {
         DetenerRutina();
@@ -313,7 +313,7 @@ public class Luces : MonoBehaviour
     //  Efectos
     // ------------------------------------------------------------------
 
-    /// <summary>Al prender: parpadea varias veces como un foco viejo que no quiere arrancar.</summary>
+    /// Al prender: parpadea varias veces como un foco viejo que no quiere arrancar.
     private IEnumerator SecuenciaEncendido()
     {
         enFallo = true;
@@ -330,7 +330,7 @@ public class Luces : MonoBehaviour
         rutina = StartCoroutine(ParpadeoConstante());
     }
 
-    /// <summary>Mientras está prendida, cada tanto se "corta" unos instantes.</summary>
+    /// Mientras está prendida, cada tanto se "corta" unos instantes.
     private IEnumerator ParpadeoConstante()
     {
         while (prendida)
@@ -354,7 +354,7 @@ public class Luces : MonoBehaviour
         }
     }
 
-    /// <summary>Estado Rota: el foco intenta prender, da unos destellos débiles y se apaga.</summary>
+    /// Estado Rota: el foco intenta prender, da unos destellos débiles y se apaga.
     private IEnumerator IntentoFallido()
     {
         int veces = Random.Range(2, 5);
@@ -369,7 +369,7 @@ public class Luces : MonoBehaviour
         AplicarEstado(false, 0f);
     }
 
-    /// <summary>Apagón: parpadeo violento y muerte de la luz.</summary>
+    /// Apagón: parpadeo violento y muerte de la luz.
     private IEnumerator SecuenciaApagon()
     {
         enFallo = true;
@@ -408,10 +408,10 @@ public class Luces : MonoBehaviour
             materialesEmision[i].SetColor("_EmissionColor", coloresEmision[i] * factor);
     }
 
-    /// <summary>
+    
     /// Busca en cada foco los materiales que tienen Emission activada (todos, no solo el primero)
     /// y guarda su color para usarlo como "prendido". Al apagar se ponen en negro.
-    /// </summary>
+    
     private void PrepararFocos()
     {
         foreach (Renderer r in focos)
@@ -449,7 +449,7 @@ public class Luces : MonoBehaviour
         m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None; // que el brillo responda al instante
     }
 
-    /// <summary>Sonido de la lámpara del techo al encender (Resources/THR/Techo), en la posición del primer foco.</summary>
+    /// Sonido de la lámpara del techo al encender (Resources/THR/Techo), en la posición del primer foco.
     private void SonidoTecho()
     {
         var sonido = Resources.Load<AudioClip>("THR/Techo");

@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
+
 /// Dibuja una mira en el centro de la pantalla.
 /// - Si apuntas a algo interactuable (luz, interruptor, puerta, cajón) muestra el icono de la MANO.
 /// - Si apuntas a algo con el componente Observable muestra el icono del OJO.
 /// Si no se asignan iconos, se usa la cruz de siempre con el texto.
 /// Ponlo en el objeto Jugador (o en la cámara).
-/// </summary>
+
 [DefaultExecutionOrder(-50)]
 public class Mira : MonoBehaviour
 {
@@ -163,9 +163,9 @@ public class Mira : MonoBehaviour
         }
     }
 
-    /// <summary>
+    
     /// Si el transform pertenece a un Observable o un Interactuable, lo marca (y abre el visor si toca) y devuelve true.
-    /// </summary>
+    
     private bool MarcarObjeto(Transform t)
     {
         Observable obs = t.GetComponentInParent<Observable>();

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Recuerdo I (fase 1): el padre y la radio. Va en la radio del salón (Old Radio), que necesita un Collider.
 ///
 /// Secuencia:
@@ -10,7 +10,7 @@ using UnityEngine.Events;
 ///  3. Con E se apaga: suena la frase del padre con subtítulo y el recuerdo queda resuelto.
 ///
 /// El sonido de la radio lo pone AudioRecuerdos y se para solo al resolverse el recuerdo.
-/// </summary>
+
 public class PuzleRadio : MonoBehaviour
 {
     [Tooltip("Fase en la que está este puzle")]
@@ -38,10 +38,10 @@ public class PuzleRadio : MonoBehaviour
     [Tooltip("Al apagar la radio (devolver la luz al salón...)")]
     public UnityEvent alApagar;
 
-    /// <summary>True si en esta vuelta la radio ya se puede apagar.</summary>
+    /// True si en esta vuelta la radio ya se puede apagar.
     public bool Activa { get; private set; }
 
-    /// <summary>True si en esta vuelta ya se ha apagado.</summary>
+    /// True si en esta vuelta ya se ha apagado.
     public bool Apagada { get; private set; }
 
     AlObservar observadorNota;

@@ -31,10 +31,10 @@ public class PruebaPuerta : MonoBehaviour
     private Quaternion rotacionAbierta;
     private bool inicializado = false;
 
-    /// <summary>Indica si la puerta está abierta (o abriéndose).</summary>
+    /// Indica si la puerta está abierta (o abriéndose).
     public bool EstaAbierta => estaAbierta;
 
-    /// <summary>Indica si la puerta está bloqueada actualmente.</summary>
+    /// Indica si la puerta está bloqueada actualmente.
     public bool EstaBloqueada => bloqueada;
 
     void Start()
@@ -98,21 +98,21 @@ public class PruebaPuerta : MonoBehaviour
         }
     }
 
-    /// <summary>Bloquea la puerta para impedir que el jugador la abra.</summary>
+    /// Bloquea la puerta para impedir que el jugador la abra.
     public void BloquearPuerta()
     {
         bloqueada = true;
     }
 
-    /// <summary>Desbloquea la puerta para que vuelva a ser interactuable.</summary>
+    /// Desbloquea la puerta para que vuelva a ser interactuable.
     public void DesbloquearPuerta()
     {
         bloqueada = false;
     }
 
-    /// <summary>
+    
     /// Cierra la puerta sin animación (lo usa el GestorBucle al reiniciar el bucle).
-    /// </summary>
+    
     public void CerrarAlInstante()
     {
         estaAbierta = false;

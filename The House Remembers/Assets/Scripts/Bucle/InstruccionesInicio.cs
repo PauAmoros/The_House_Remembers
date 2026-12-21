@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-/// <summary>
+
 /// Al empezar una partida nueva (Prólogo) abre una nota con las instrucciones y los controles,
 /// en el mismo visor que las demás notas. Se cierra con la misma tecla que ellas ([E] o [Esc]).
 /// No hace falta ponerlo en la escena: se crea solo al cargar "escenario".
-/// </summary>
+
 [AddComponentMenu("")]
 public class InstruccionesInicio : MonoBehaviour
 {

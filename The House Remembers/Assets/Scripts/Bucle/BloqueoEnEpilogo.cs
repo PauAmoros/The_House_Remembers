@@ -1,9 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+
 /// Bloquea una puerta al llegar a la Fase 4 (Epílogo), impidiendo que se abra
 /// y mostrando el subtítulo "Está cerrada." al pulsar E.
-/// </summary>
+
 public class BloqueoEnEpilogo : MonoBehaviour
 {
     [Header("Configuración")]

@@ -16226,6 +16226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CerraduraPorFase
   faseDesbloqueo: 5
+  cerrarEnEpilogo: 0
   mensajeCerrada: "Est\xE1 cerrada."
   duracionMensaje: 2
   sonidoCerrada: {fileID: 0}
@@ -18994,6 +18995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CerraduraPorFase
   faseDesbloqueo: 5
+  cerrarEnEpilogo: 0
   mensajeCerrada: "Est\xE1 cerrada."
   duracionMensaje: 2
   sonidoCerrada: {fileID: 0}
@@ -25050,6 +25052,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CerraduraPorFase
   faseDesbloqueo: 2
+  cerrarEnEpilogo: 1
   mensajeCerrada: "Est\xE1 cerrada."
   duracionMensaje: 2
   sonidoCerrada: {fileID: 0}
@@ -25554,9 +25557,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2052145667}
-    - targetCorrespondingSourceObject: {fileID: 7113276426297434074, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2052145672}
   m_SourcePrefab: {fileID: 100100000, guid: b85f86819320f7b49adbd91ae3b6d535, type: 3}
 --- !u!4 &2052145664 stripped
 Transform:
@@ -25685,23 +25685,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &2052145672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2052145665}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d41b675bfc64b344786ac1f5d98ce596, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BloqueoEnEpilogo
-  faseBloqueo: 4
-  mensajeCerrada: "Est\xE1 cerrada."
-  duracionMensaje: 2
-  sonidoCerrada: {fileID: 0}
-  distanciaInteraccion: 3
 --- !u!1001 &2060985694
 PrefabInstance:
   m_ObjectHideFlags: 0

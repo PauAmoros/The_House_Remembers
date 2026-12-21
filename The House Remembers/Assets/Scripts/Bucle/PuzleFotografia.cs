@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Recuerdo II (fase 2): la madre y la fotografía. Va en un objeto que esté activo durante la fase 2
 /// (por ejemplo, el grupo Fase_2), no en una de las fotos, porque las fotos se ocultan.
 ///
@@ -11,7 +11,7 @@ using UnityEngine.Events;
 ///  2. Al leer la nota de la madre, aparecen las fotografías por la casa (cada una que se mira lanza "Al Encontrar Foto").
 ///  3. Cuando se han mirado todas, aparece la foto final (la del dormitorio): siempre es la última.
 ///  4. Al girarla en el visor 3D se revela el mensaje de la madre, y al cerrar el visor el recuerdo queda resuelto.
-/// </summary>
+ 
 public class PuzleFotografia : MonoBehaviour
 {
     [Tooltip("Fase en la que está este puzle")]
@@ -58,10 +58,10 @@ public class PuzleFotografia : MonoBehaviour
     [Tooltip("Al resolver el recuerdo (estabilizar la luz del dormitorio...)")]
     public UnityEvent alResolver;
 
-    /// <summary>True si en esta vuelta ya se ha leído la nota.</summary>
+    /// True si en esta vuelta ya se ha leído la nota.
     public bool NotaLeida { get; private set; }
 
-    /// <summary>True si ya se han mirado todas las fotos menos la final.</summary>
+    /// True si ya se han mirado todas las fotos menos la final.
     public bool TodasLasDemasVistas
     {
         get
@@ -74,7 +74,7 @@ public class PuzleFotografia : MonoBehaviour
         }
     }
 
-    /// <summary>True si ya se ha girado la foto final y se ha mostrado el mensaje.</summary>
+    /// True si ya se ha girado la foto final y se ha mostrado el mensaje.
     public bool MensajeRevelado { get; private set; }
 
     public bool Resuelto { get; private set; }
@@ -154,7 +154,7 @@ public class PuzleFotografia : MonoBehaviour
         MostrarFotoFinal(NotaLeida && (!fotoFinalApareceAlFinal || TodasLasDemasVistas));
     }
 
-    /// <summary>Muestra u oculta las fotos de la lista, menos la final (que va aparte).</summary>
+    /// Muestra u oculta las fotos de la lista, menos la final (que va aparte).
     void MostrarFotos(bool mostrar)
     {
         foreach (GameObject foto in fotosQueAparecen)

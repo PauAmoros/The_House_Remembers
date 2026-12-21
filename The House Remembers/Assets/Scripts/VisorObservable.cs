@@ -2,21 +2,20 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-/// <summary>
 /// Pantalla que muestra una nota o una foto (un Observable).
 /// No hace falta ponerlo en la escena: se crea solo la primera vez que se abre.
 /// Mientras está abierto el jugador no puede moverse ni girar la cámara.
 /// Se cierra con E o Esc.
-/// </summary>
+
 [AddComponentMenu("")] // Oculto en "Add Component": no se pone en objetos, se crea solo
 public class VisorObservable : MonoBehaviour
 {
     private static VisorObservable instancia;
 
-    /// <summary>True mientras el visor está abierto.</summary>
+    /// True mientras el visor está abierto.
     public static bool Abierto => instancia != null && instancia.actual != null;
 
-    /// <summary>True si el visor se abrió o se cerró en este frame (para no reaccionar dos veces a la misma tecla).</summary>
+    /// True si el visor se abrió o se cerró en este frame (para no reaccionar dos veces a la misma tecla).
     public static bool CambioEsteFrame => instancia != null &&
         (instancia.frameApertura == Time.frameCount || instancia.frameCierre == Time.frameCount);
 

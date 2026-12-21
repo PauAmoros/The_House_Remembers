@@ -1,11 +1,11 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Hace que un objeto (por ejemplo, la nota del padre en la fase 1) esté oculto en la sombra
 /// y solo aparezca cuando el jugador lo ilumina con la linterna.
 /// Mientras está oculto no se ve ni se puede apuntar (se desactivan sus renderers y colliders).
-/// </summary>
+
 public class RevelarConLinterna : MonoBehaviour
 {
     [Tooltip("Fases en las que el objeto empieza oculto. En las demás se ve normal")]
@@ -20,7 +20,7 @@ public class RevelarConLinterna : MonoBehaviour
     [Tooltip("Al aparecer (por ejemplo, cambiar la frecuencia de la estática de la radio)")]
     public UnityEvent alRevelarse;
 
-    /// <summary>True mientras el objeto está oculto esperando a la linterna.</summary>
+    /// True mientras el objeto está oculto esperando a la linterna.
     public bool Oculto { get; private set; }
 
     Renderer[] renderers;

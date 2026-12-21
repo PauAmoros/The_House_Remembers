@@ -1,17 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
+
 /// Funciones comunes que usan los puzles del bucle (no va en ningún objeto).
-/// </summary>
+
 public static class UtilBucle
 {
     static AudioSource fuenteVoces;
 
-    /// <summary>
+    
     /// True si en este frame el jugador ha pulsado E mirando a 'objetivo' (o a uno de sus hijos).
     /// No reacciona con el juego en pausa ni con el visor de notas abierto.
-    /// </summary>
+    
     public static bool PulsadoE(Transform objetivo, float distancia)
     {
         if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return false;
@@ -19,7 +19,7 @@ public static class UtilBucle
         return Apunta(objetivo, distancia);
     }
 
-    /// <summary>True si el centro de la pantalla apunta a 'objetivo' (o a uno de sus hijos) a menos de 'distancia'.</summary>
+    /// True si el centro de la pantalla apunta a 'objetivo' (o a uno de sus hijos) a menos de 'distancia'.
     public static bool Apunta(Transform objetivo, float distancia)
     {
         Camera camara = Camera.main;
@@ -36,10 +36,10 @@ public static class UtilBucle
         return false;
     }
 
-    /// <summary>
+    
     /// Pone o quita el componente Interactuable (el icono de la mano de la mira).
     /// Así un objeto solo se ve interactuable cuando de verdad se puede usar.
-    /// </summary>
+    
     public static void PonerInteractuable(GameObject objeto, bool interactuable, string texto)
     {
         if (objeto == null) return;
@@ -56,7 +56,7 @@ public static class UtilBucle
         }
     }
 
-    /// <summary>Devuelve el AlObservar de un Observable, y lo añade si no lo tiene.</summary>
+    /// Devuelve el AlObservar de un Observable, y lo añade si no lo tiene.
     public static AlObservar Observador(Observable observable)
     {
         if (observable == null) return null;
@@ -65,7 +65,7 @@ public static class UtilBucle
         return observador;
     }
 
-    /// <summary>Reproduce un sonido sin posición (voces, frases de recuerdo). No hace nada si el clip es null.</summary>
+    /// Reproduce un sonido sin posición (voces, frases de recuerdo). No hace nada si el clip es null.
     public static void Reproducir(AudioClip clip, float volumen = 1f)
     {
         if (clip == null) return;
@@ -79,7 +79,7 @@ public static class UtilBucle
         fuenteVoces.PlayOneShot(clip, volumen);
     }
 
-    /// <summary>Muestra un subtítulo con el GestorBucle (si existe y el texto no está vacío).</summary>
+    /// Muestra un subtítulo con el GestorBucle (si existe y el texto no está vacío).
     public static void Subtitulo(string texto, float segundos)
     {
         if (GestorBucle.Instancia != null) GestorBucle.Instancia.MostrarMensaje(texto, segundos);

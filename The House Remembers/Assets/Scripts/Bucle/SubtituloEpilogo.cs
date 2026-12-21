@@ -1,10 +1,9 @@
 using UnityEngine;
 
-/// <summary>
+
 /// Muestra el subtítulo "Encuentra la salida" de forma fija durante la Fase 4 (Epílogo)
 /// hasta que el jugador cruza la puerta de salida.
 /// Ponlo en el mismo objeto que GestorBucle o en un objeto vacío de la escena.
-/// </summary>
 public class SubtituloEpilogo : MonoBehaviour
 {
     [Header("Configuración")]
@@ -45,9 +44,9 @@ public class SubtituloEpilogo : MonoBehaviour
         mostrarAhora = (fase == GestorBucle.FaseEpilogo);
     }
 
-    /// <summary>
+    
     /// Llama a este método cuando el jugador salga por la puerta de entrada (o desde un UnityEvent / trigger).
-    /// </summary>
+    
     public void Ocultar()
     {
         mostrarAhora = false;

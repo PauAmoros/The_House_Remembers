@@ -25,10 +25,10 @@ public class FirstPersonController : MonoBehaviour
     private float verticalRotation = 0.0f;
     private Vector3 velocity;
 
-    /// <summary>
+    
     /// Si es true, el jugador no puede moverse ni girar la cámara.
     /// Lo usa el GestorBucle mientras la pantalla está en negro.
-    /// </summary>
+    
     public bool ControlBloqueado { get; set; }
 
     void Start()
@@ -55,9 +55,9 @@ public class FirstPersonController : MonoBehaviour
         HandleMovement();
     }
 
-    /// <summary>
+    
     /// Rotación de la cámara mediante el movimiento del ratón (Nuevo Input System)
-    /// </summary>
+    
     private void HandleMouseLook()
     {
         if (playerCamera == null || Mouse.current == null) return;
@@ -76,9 +76,9 @@ public class FirstPersonController : MonoBehaviour
         transform.Rotate(Vector3.up * mouseDelta.x);
     }
 
-    /// <summary>
+    
     /// Movimiento W, A, S, D (Nuevo Input System)
-    /// </summary>
+    
     private void HandleMovement()
     {
         if (Keyboard.current == null) return;
@@ -113,10 +113,10 @@ public class FirstPersonController : MonoBehaviour
         characterController.Move(velocity * Time.deltaTime);
     }
 
-    /// <summary>
+    
     /// Mueve al jugador al instante a otra posición y orientación (lo usa el GestorBucle al reiniciar el bucle).
     /// El CharacterController se desactiva un momento porque, si no, Unity devuelve al jugador a donde estaba.
-    /// </summary>
+    
     public void Teletransportar(Vector3 posicion, Quaternion rotacion)
     {
         if (characterController == null) characterController = GetComponent<CharacterController>();

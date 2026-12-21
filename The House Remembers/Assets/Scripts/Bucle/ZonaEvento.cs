@@ -1,14 +1,14 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Zona invisible que lanza un evento cuando el jugador entra en ella, solo en las fases que elijas.
 /// Sirve para los "eventos desencadenados" de cada recuerdo, por ejemplo:
 ///  - F1: al cruzar el umbral del salón, la luz cae (enganchar las luces en "Al Entrar").
 ///  - F2: al entrar en el dormitorio de los padres, la puerta se cierra detrás (campo "Puerta Que Se Cierra").
 ///  - F3: seguir los golpes de habitación en habitación (encadenar zonas con "Requiere Zona").
 /// En la vista Scene se dibuja como una caja azul.
-/// </summary>
+
 [RequireComponent(typeof(BoxCollider))]
 public class ZonaEvento : MonoBehaviour
 {
@@ -36,7 +36,7 @@ public class ZonaEvento : MonoBehaviour
     [Tooltip("Para enganchar luces, sonidos, etc.")]
     public UnityEvent alEntrar;
 
-    /// <summary>True si el jugador ya ha entrado en esta zona durante la vuelta actual.</summary>
+    /// True si el jugador ya ha entrado en esta zona durante la vuelta actual.
     public bool Activada { get; private set; }
 
     bool suscrito;

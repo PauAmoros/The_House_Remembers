@@ -2,12 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem; // Requerido para el New Input System
 
-/// <summary>
+
 /// Linterna del jugador (sin batería). Se prende/apaga con F.
 /// Ponlo en el objeto Jugador. Si no asignas una luz, crea una Spot Light automáticamente.
 /// La luz sigue a la cámara con un pequeño retraso (como si la llevaras en la mano)
 /// y de vez en cuando parpadea como si fallara el contacto.
-/// </summary>
+
 public class Linterna : MonoBehaviour
 {
     [Header("Luz")]
@@ -46,7 +46,7 @@ public class Linterna : MonoBehaviour
     private Coroutine rutinaParpadeo;
     private bool suscrito;
 
-    /// <summary>True si en la fase actual se puede usar la linterna.</summary>
+    /// True si en la fase actual se puede usar la linterna.
     public bool Disponible =>
         GestorBucle.Instancia == null || GestorBucle.Instancia.FaseActual >= faseDisponible;
 
@@ -87,7 +87,7 @@ public class Linterna : MonoBehaviour
         }
     }
 
-    /// <summary>Copia los valores del Inspector a la luz.</summary>
+    /// Copia los valores del Inspector a la luz.
     private void AplicarConfiguracion()
     {
         if (luz == null) return;
@@ -111,8 +111,8 @@ public class Linterna : MonoBehaviour
             Alternar();
     }
 
-    /// <summary>En cada vuelta: si en esta fase no está disponible se apaga.
-    /// Los controles se explican en la nota de instrucciones del inicio (InstruccionesInicio).</summary>
+    /// En cada vuelta: si en esta fase no está disponible se apaga.
+    /// Los controles se explican en la nota de instrucciones del inicio (InstruccionesInicio).
     private void AlEmpezarFase(int fase)
     {
         if (!Disponible && prendida) Alternar();

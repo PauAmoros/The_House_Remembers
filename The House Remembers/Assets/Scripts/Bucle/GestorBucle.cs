@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
+
 /// Controla el bucle de la casa: en qué fase está el jugador, si ha resuelto el recuerdo de esa fase
 /// y qué pasa al cruzar la puerta del fondo del pasillo (fundido a negro, vuelta al recibidor y cambio de fase).
 ///
-/// Fases (GDD, apartado 7):
+/// Fases:
 ///   0 = Prólogo     -> al cruzar la puerta del fondo se pasa siempre a la fase 1
 ///   1 = Radio       -> hay que apagar la radio
 ///   2 = Fotografía  -> hay que girar la fotografía
@@ -17,7 +17,7 @@ using UnityEngine.SceneManagement;
 ///
 /// Si el jugador cruza la puerta sin haber resuelto el recuerdo, repite la misma fase.
 /// Los puzles solo tienen que llamar a GestorBucle.Instancia.MarcarRecuerdoResuelto() cuando se resuelvan.
-/// </summary>
+
 [DefaultExecutionOrder(-100)]
 public class GestorBucle : MonoBehaviour
 {
@@ -25,7 +25,7 @@ public class GestorBucle : MonoBehaviour
     public const int FaseEpilogo = 4;
     const string ClaveCheckpoint = "TheHouseRemembers_Checkpoint";
 
-    /// <summary>El GestorBucle de la escena, para llamarlo desde cualquier script.</summary>
+    /// El GestorBucle de la escena, para llamarlo desde cualquier script.
     public static GestorBucle Instancia { get; private set; }
 
     [Header("Referencias")]
@@ -68,26 +68,26 @@ public class GestorBucle : MonoBehaviour
     [Tooltip("Muestra arriba a la izquierda en qué fase estás. Desmárcalo en la versión final.")]
     public bool modoPruebas = true;
 
-    /// <summary>Fase actual (0 a 4).</summary>
+    /// Fase actual (0 a 4).
     public int FaseActual { get; private set; }
     public bool PruebaDeAudio { get; private set; }
 
-    /// <summary>True si ya se ha resuelto el recuerdo de la fase actual.</summary>
+    /// True si ya se ha resuelto el recuerdo de la fase actual.
     public bool RecuerdoResuelto { get; private set; }
 
-    /// <summary>True mientras la pantalla está fundiéndose o en negro.</summary>
+    /// True mientras la pantalla está fundiéndose o en negro.
     public bool EnTransicion { get; private set; }
 
-    /// <summary>
+    
     /// Se lanza al empezar cada vuelta, también cuando se repite la misma fase.
     /// Sirve para devolver un puzle a su estado inicial (por ejemplo, volver a encender la radio).
-    /// </summary>
+    
     public event Action<int> AlEmpezarFase;
 
-    /// <summary>Se lanza cuando se resuelve el recuerdo de la fase actual.</summary>
+    /// Se lanza cuando se resuelve el recuerdo de la fase actual.
     public event Action<int> AlResolverRecuerdo;
 
-    /// <summary>True si hay una fase guardada (para el botón "Continuar" del menú principal).</summary>
+    /// True si hay una fase guardada (para el botón "Continuar" del menú principal).
     public static bool HayCheckpoint => PlayerPrefs.GetInt(ClaveCheckpoint, -1) >= 2
         && PlayerPrefs.GetInt(ClaveCheckpoint, -1) <= FaseEpilogo;
 
@@ -171,9 +171,8 @@ public class GestorBucle : MonoBehaviour
     //  Métodos para llamar desde otros scripts
     // ------------------------------------------------------------------
 
-    /// <summary>
+    
     /// Lo llama el TriggerSalidaBucle cuando el jugador cruza la puerta del fondo del pasillo.
-    /// </summary>
     public void CruzarPuertaFinal()
     {
         if (!enabled || EnTransicion || AudioRecuerdos.Terminando) return;
@@ -184,10 +183,10 @@ public class GestorBucle : MonoBehaviour
         StartCoroutine(Transicion(avanza, avisarFallo ? mensajeFallo : null));
     }
 
-    /// <summary>
+    
     /// Da por resuelto el recuerdo de la fase actual. Lo llama cada puzle al resolverse
     /// (apagar la radio, girar la fotografía, orientar el peluche).
-    /// </summary>
+    
     public void MarcarRecuerdoResuelto()
     {
         if (!enabled || RecuerdoResuelto) return;
@@ -203,32 +202,32 @@ public class GestorBucle : MonoBehaviour
         ActualizarTextoPruebas();
     }
 
-    /// <summary>
+    
     /// Muestra un texto (subtítulo o aviso) en la parte baja de la pantalla, sustituyendo al que hubiera.
-    /// </summary>
+    
     public void MostrarMensaje(string texto, float segundos)
     {
         if (pantalla != null && !string.IsNullOrEmpty(texto)) pantalla.MostrarMensaje(texto, segundos);
     }
 
-    /// <summary>
+    
     /// Igual que MostrarMensaje, pero si ya hay un mensaje en pantalla espera a que termine.
-    /// </summary>
+    
     public void EncolarMensaje(string texto, float segundos)
     {
         if (pantalla != null && !string.IsNullOrEmpty(texto)) pantalla.EncolarMensaje(texto, segundos);
     }
 
-    /// <summary>
+    
     /// Vuelve al recibidor y repite la fase actual desde el principio (para "Reiniciar fase" del menú de pausa).
-    /// </summary>
+    
     public void ReiniciarFase()
     {
         if (!enabled || EnTransicion) return;
         StartCoroutine(Transicion(false, null));
     }
 
-    /// <summary>Borra la fase guardada (para "Nueva partida").</summary>
+    /// Borra la fase guardada (para "Nueva partida").
     public static void BorrarCheckpoint()
     {
         PlayerPrefs.DeleteKey(ClaveCheckpoint);
@@ -340,7 +339,7 @@ public class GestorBucle : MonoBehaviour
         }
     }
 
-    /// <summary>Busca componentes en las escenas cargadas, incluidos los de objetos desactivados.</summary>
+    /// Busca componentes en las escenas cargadas, incluidos los de objetos desactivados.
     static void BuscarEnEscena<T>(List<T> resultado) where T : Component
     {
         resultado.Clear();

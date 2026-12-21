@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Recuerdo III (fase 3): la hermana y el peluche. Va en el peluche (teddy_bear), que necesita un Collider.
 ///
 /// Secuencia:
@@ -13,7 +13,7 @@ using UnityEngine.Events;
 ///
 /// En la escena, el peluche tiene que estar colocado en su posición CORRECTA (mirando a la puerta del dormitorio).
 /// Al empezar la fase 3, el script lo gira para que mire a la pared.
-/// </summary>
+
 public class PuzlePeluche : MonoBehaviour
 {
     [System.Serializable]
@@ -65,14 +65,14 @@ public class PuzlePeluche : MonoBehaviour
     [Tooltip("Al resolver el recuerdo (la casa recupera la luz del prólogo...)")]
     public UnityEvent alResolver;
 
-    /// <summary>Cuántos juguetes se han encontrado en esta vuelta.</summary>
+    /// Cuántos juguetes se han encontrado en esta vuelta.
     public int JuguetesEncontrados { get; private set; }
 
     public bool JuguetesCompletos => juguetesEnOrden == null || JuguetesEncontrados >= juguetesEnOrden.Length;
 
     public bool NotaLeida { get; private set; }
 
-    /// <summary>True si en esta vuelta ya se puede girar el peluche.</summary>
+    ///True si en esta vuelta ya se puede girar el peluche.
     public bool Activo { get; private set; }
 
     public bool Resuelto { get; private set; }

@@ -2,13 +2,13 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
+
 /// Final del juego (fase 4). Va en MarcoPuerta_pasillo, el marco con la puerta de salida que aparece
 /// detrás del jugador en el epílogo (con ObjetoDeFase marcado solo en F4).
 ///
 /// Cuando el jugador abre la puerta con E: detrás aparece una luz blanca "celestial", la pantalla se funde
 /// a blanco, se muestra la frase final y se vuelve al menú principal enseñando los créditos.
-/// </summary>
+
 public class SalidaFinal : MonoBehaviour
 {
     [Tooltip("Puerta de salida. Vacío = se busca la PruebaPuerta de los hijos")]

@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
+
 /// Fundido a blanco del final, frase final y vuelta al menú con los créditos.
 /// La crea SalidaFinal al abrir la puerta de salida; sobrevive al cambio de escena para que
 /// el blanco no se corte al cargar el menú.
-/// </summary>
+
 public class PantallaFinal : MonoBehaviour
 {
     public struct Datos

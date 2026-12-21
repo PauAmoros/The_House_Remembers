@@ -1,10 +1,10 @@
 using UnityEngine;
 
-/// <summary>
+
 /// Caja invisible que va justo detrás de la puerta del fondo del pasillo.
 /// Cuando el jugador entra en ella, avisa al GestorBucle para que reinicie el bucle.
 /// En la vista de escena se dibuja como una caja roja semitransparente.
-/// </summary>
+
 [RequireComponent(typeof(BoxCollider))]
 public class TriggerSalidaBucle : MonoBehaviour
 {

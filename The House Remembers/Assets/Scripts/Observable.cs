@@ -1,11 +1,10 @@
 using UnityEngine;
 
-/// <summary>
+
 /// Marca un objeto como "observable": al apuntarle, la mira muestra el icono del ojo,
 /// y al pulsar E se abre el visor para leer la nota o ver la foto.
 /// Rellena la imagen, el texto o ambos.
 /// El objeto (o alguno de sus hijos) necesita un Collider.
-/// </summary>
 public class Observable : MonoBehaviour
 {
     [Tooltip("Texto que aparece bajo la mira al apuntar a este objeto. La tecla se añade sola delante (ej. '[E] Observar')")]

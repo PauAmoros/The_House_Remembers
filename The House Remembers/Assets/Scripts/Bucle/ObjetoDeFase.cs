@@ -1,12 +1,12 @@
 using System;
 using UnityEngine;
 
-/// <summary>
+
 /// Hace que un objeto solo aparezca en las fases que elijas y, si quieres, que vuelva a su posición inicial en cada vuelta.
 /// Ejemplos: la Pared_Inicial está en las fases 0 a 3 y el marco con la puerta de salida solo en la 4;
 /// la radio encendida solo en la fase 1.
 /// El GestorBucle encuentra estos objetos solo, aunque empiecen desactivados.
-/// </summary>
+
 public class ObjetoDeFase : MonoBehaviour
 {
     [Flags]
@@ -29,22 +29,22 @@ public class ObjetoDeFase : MonoBehaviour
     Quaternion rotacionInicial;
     bool estadoGuardado;
 
-    /// <summary>Todas las fases marcadas (valor por defecto de los campos de tipo Fases).</summary>
+    /// Todas las fases marcadas (valor por defecto de los campos de tipo Fases).
     public const Fases TodasLasFases = Fases.Prologo | Fases.Radio | Fases.Fotografia | Fases.Peluche | Fases.Epilogo;
 
-    /// <summary>True si en 'fases' está marcada la fase indicada (0 a 4).</summary>
+    /// True si en 'fases' está marcada la fase indicada (0 a 4).
     public static bool Contiene(Fases fases, int fase)
     {
         return fase >= 0 && ((int)fases & (1 << fase)) != 0;
     }
 
-    /// <summary>True si el objeto debe estar activo en esa fase.</summary>
+    /// True si el objeto debe estar activo en esa fase.
     public bool EstaActivoEn(int fase)
     {
         return Contiene(activoEnFases, fase);
     }
 
-    /// <summary>Lo llama el GestorBucle al empezar la partida.</summary>
+    /// Lo llama el GestorBucle al empezar la partida.
     public void GuardarEstadoInicial()
     {
         posicionInicial = transform.localPosition;
@@ -52,7 +52,7 @@ public class ObjetoDeFase : MonoBehaviour
         estadoGuardado = true;
     }
 
-    /// <summary>Lo llama el GestorBucle al empezar cada vuelta.</summary>
+    /// Lo llama el GestorBucle al empezar cada vuelta.
     public void AplicarFase(int fase)
     {
         if (!estadoGuardado) GuardarEstadoInicial();
